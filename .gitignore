@@ -5,9 +5,6 @@
 checkpoints/vits_chinese/*.pth
 checkpoints/vits_chinese/*.pt
 
-# Generated audio outputs
-audio_output/
-
 # Python cache
 __pycache__/
 *.py[cod]
