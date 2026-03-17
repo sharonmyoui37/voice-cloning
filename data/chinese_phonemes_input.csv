@@ -1,0 +1,469 @@
+﻿text_index,original_text,phonemes
+0,大家好，我是Elena，我将向大家介绍我们的工作——检测西班牙语中的未同化借词：注释语料库和建模方法。,da4 jia1 hao3 ， wo3 shi4 Elena ， wo3 jiang1 xiang4 da4 jia1 jie4 shao4 wo3 men de gong1 zuo4 — — jian3 ce4 xi1 ban1 ya2 yu3 zhong1 de wei4 tong2 hua4 jie4 ci2 ： zhu4 shi4 yu3 liao4 ku4 he2 jian4 mo2 fang1 fa3 。
+1,我们将讨论什么是词汇借用、我们提出的任务、我们已经发布的数据集，以及我们探索的一些模型。,wo3 men jiang1 tao3 lun4 shen2 me shi4 ci2 hui4 jie4 yong4 、 wo3 men ti2 chu1 de ren4 wu4 、 wo3 men yi3 jing1 fa1 bu4 de shu4 ju4 ji2 ， yi3 ji2 wo3 men tan4 suo3 de yi1 xie1 mo2 xing2 。
+2,首先，什么是词汇借用，为什么它作为一个自然语言处理任务很重要？,shou3 xian1 ， shen2 me shi4 ci2 hui4 jie4 yong4 ， wei4 shen2 me ta1 zuo4 wei2 yi2 ge4 zi4 ran2 yu3 yan2 chu3 li3 ren4 wu4 hen3 zhong4 yao4 ？
+3,总的来说，词汇借用是将一种语言的单词并入另一种语言中。,zong3 de lai2 shuo1 ， ci2 hui4 jie4 yong4 shi4 jiang1 yi1 zhong3 yu3 yan2 de dan1 ci2 bing4 ru4 ling4 yi1 zhong3 yu3 yan2 zhong1 。
+4,例如，在西班牙语中，我们会使用来自英语的单词。,li4 ru2 ， zai4 xi1 ban1 ya2 yu3 zhong1 ， wo3 men hui4 shi3 yong4 lai2 zi4 ying1 yu3 de dan1 ci2 。
+5,这里有几个例子，比如podcast、app和online crowdfunding等单词，所有这些都是我们有时会在西班牙语中使用的英语单词。,zhe4 li3 you3 ji3 ge4 li4 zi ， bi3 ru2 podcast 、 app he2 online   crowdfunding deng3 dan1 ci2 ， suo3 you3 zhe4 xie1 dou1 shi4 wo3 men you3 shi2 hui4 zai4 xi1 ban1 ya2 yu3 zhong1 shi3 yong4 de ying1 yu3 dan1 ci2 。
+6,词汇借用是一种语言学借用，本质上是在一种语言中再现其他语言的模式。,ci2 hui4 jie4 yong4 shi4 yi1 zhong3 yu3 yan2 xue2 jie4 yong4 ， ben3 zhi4 shang4 shi4 zai4 yi1 zhong3 yu3 yan2 zhong1 zai4 xian4 qi2 ta1 yu3 yan2 de mo2 shi4 。
+7,借用和语码转换有时会被比较并被描述为一个连续体，语码转换就是双语者同时混合两种语言时所做的事情。,jie4 yong4 he2 yu3 ma3 zhuan3 huan4 you3 shi2 hui4 bei4 bi3 jiao4 bing4 bei4 miao2 shu4 wei4 yi2 ge4 lian2 xu4 ti3 ， yu3 ma3 zhuan3 huan4 jiu4 shi4 shuang1 yu3 zhe3 tong2 shi2 hun4 he2 liang3 zhong3 yu3 yan2 shi2 suo3 zuo4 de shi4 qing2 。
+8,然而，词汇借用和语码转换之间存在一些差异。,ran2 er2 ， ci2 hui4 jie4 yong4 he2 yu3 ma3 zhuan3 huan4 zhi1 jian1 cun2 zai4 yi1 xie1 cha1 yi4 。
+9,我们将重点讨论词汇借用。,wo3 men jiang1 zhong4 dian3 tao3 lun4 ci2 hui4 jie4 yong4 。
+10,语码转换是由双语者完成的，根据定义，语码转换并没有融入到任何一种正在使用的语言中，而词汇借用也可以由单语者完成。,yu3 ma3 zhuan3 huan4 shi4 you2 shuang1 yu3 zhe3 wan2 cheng2 de ， gen1 ju4 ding4 yi4 ， yu3 ma3 zhuan3 huan4 bing4 mei2 you3 rong2 ru4 dao4 ren4 he2 yi1 zhong3 zheng4 zai4 shi3 yong4 de yu3 yan2 zhong1 ， er2 ci2 hui4 jie4 yong4 ye3 ke3 yi3 you2 dan1 yu3 zhe3 wan2 cheng2 。
+11,借词要符合接受者语言的语法。,jie4 ci2 yao4 fu2 he2 jie1 shou4 zhe3 yu3 yan2 de yu3 fa3 。
+12,借词最终可以融入到接受者的语言中。,jie4 ci2 zui4 zhong1 ke3 yi3 rong2 ru4 dao4 jie1 shou4 zhe3 de yu3 yan2 zhong1 。
+13,那么，为什么说借词是一种有趣的现象呢？,na4 me ， wei4 shen2 me shuo1 jie4 ci2 shi4 yi1 zhong3 you3 qu4 de xian4 xiang4 ne ？
+14,从语言学的角度来看，借词是语言如何变化以及它们如何相互作用的一种表现。,cong2 yu3 yan2 xue2 de jiao3 du4 lai2 kan4 ， jie4 ci2 shi4 yu3 yan2 ru2 he2 bian4 hua4 yi3 ji2 ta1 men ru2 he2 xiang1 hu4 zuo4 yong4 de yi1 zhong3 biao3 xian4 。
+15,而且词汇借用也是新词的来源之一。,er2 qie3 ci2 hui4 jie4 yong4 ye3 shi4 xin1 ci2 de lai2 yuan2 zhi1 yi1 。
+16,这里有一些词汇借用的例子，这些借词已经作为新词融入到西班牙语语言中。,zhe4 li3 you3 yi1 xie1 ci2 hui4 jie4 yong4 de li4 zi ， zhe4 xie1 jie4 ci2 yi3 jing1 zuo4 wei2 xin1 ci2 rong2 ru4 dao4 xi1 ban1 ya2 yu3 yu3 yan2 zhong1 。
+17,就自然语言处理而言，借词是词汇单词之外的一个常见来源。,jiu4 zi4 ran2 yu3 yan2 chu3 li3 er2 yan2 ， jie4 ci2 shi4 ci2 hui4 dan1 ci2 zhi1 wai4 de yi2 ge4 chang2 jian4 lai2 yuan2 。
+18,而事实上，自动地检测词汇借用已被证明对自然语言处理下游任务有用，例如解析、文本-语音合成或机器翻译。,er2 shi4 shi2 shang4 ， zi4 dong4 di4 jian3 ce4 ci2 hui4 jie4 yong4 yi3 bei4 zheng4 ming2 dui4 zi4 ran2 yu3 yan2 chu3 li3 xia4 you2 ren4 wu4 you3 yong4 ， li4 ru2 jie3 xi1 、 wen2 ben3 - yu3 yin1 he2 cheng2 huo4 ji1 qi4 fan1 yi4 。
+19,人们越来越关注英语对其他语言的影响，尤其是与英语词汇借用有关的影响，这些借词有时被称为英语的借词。,ren2 men yue4 lai2 yue4 guan1 zhu4 ying1 yu3 dui4 qi2 ta1 yu3 yan2 de ying3 xiang3 ， you2 qi2 shi4 yu3 ying1 yu3 ci2 hui4 jie4 yong4 you3 guan1 de ying3 xiang3 ， zhe4 xie1 jie4 ci2 you3 shi2 bei4 cheng1 wei2 ying1 yu3 de jie4 ci2 。
+20,在这里，我们举了一些关于这些语言中借词的自动检测工作的例子。,zai4 zhe4 li3 ， wo3 men ju3 le yi1 xie1 guan1 yu2 zhe4 xie1 yu3 yan2 zhong1 jie4 ci2 de zi4 dong4 jian3 ce4 gong1 zuo4 de li4 zi 。
+21,因此，我们提出的任务是检测西班牙语新闻专线中未同化的词汇借用。,yin1 ci3 ， wo3 men ti2 chu1 de ren4 wu4 shi4 jian3 ce4 xi1 ban1 ya2 yu3 xin1 wen2 zhuan1 xian4 zhong1 wei4 tong2 hua4 de ci2 hui4 jie4 yong4 。
+22,也就是说，我们感兴趣的是提取从其他语言中借用的单词，这些单词正在西班牙语报纸中使用，但尚未融入或同化到接收者的语言中。,ye3 jiu4 shi4 shuo1 ， wo3 men gan3 xing4 qu4 de shi4 ti2 qu3 cong2 qi2 ta1 yu3 yan2 zhong1 jie4 yong4 de dan1 ci2 ， zhe4 xie1 dan1 ci2 zheng4 zai4 xi1 ban1 ya2 yu3 bao4 zhi3 zhong1 shi3 yong4 ， dan4 shang4 wei4 rong2 ru4 huo4 tong2 hua4 dao4 jie1 shou1 zhe3 de yu3 yan2 zhong1 。
+23,所以还没有融入西班牙语。,suo3 yi3 hai2 mei2 you3 rong2 ru4 xi1 ban1 ya2 yu3 。
+24,让我来举个例子。,rang4 wo3 lai2 ju3 ge4 li4 zi 。
+25,这是一个西班牙语的句子：Las Prendas Bestsellers Se estampan con motivos florales，Animal print o retales tipo patchwork.,zhe4 shi4 yi2 ge4 xi1 ban1 ya2 yu3 de ju4 zi ： Las   Prendas   Bestsellers   Se   estampan   con   motivos   florales ， Animal   print   o   retales   tipo   patchwork .
+26,嗯，正如大家所看到的，有三个跨度的文本实际上是英语单词，比如bestseller、animal print和patchwork。,n2 ， zheng4 ru2 da4 jia1 suo3 kan4 dao4 de ， you3 san1 ge4 kua4 du4 de wen2 ben3 shi2 ji4 shang4 shi4 ying1 yu3 dan1 ci2 ， bi3 ru2 bestseller 、 animal   print he2 patchwork 。
+27,这些是我们所感兴趣的提取和检测的跨度类型。,zhe4 xie1 shi4 wo3 men suo3 gan3 xing4 qu4 de ti2 qu3 he2 jian3 ce4 de kua4 du4 lei4 xing2 。
+28,之前已经有关于英语检测的单词，由西班牙语新闻专线上用于英语检测的CRF模型组成。,zhi1 qian2 yi3 jing1 you3 guan1 yu2 ying1 yu3 jian3 ce4 de dan1 ci2 ， you2 xi1 ban1 ya2 yu3 xin1 wen2 zhuan1 xian4 shang4 yong4 yu2 ying1 yu3 jian3 ce4 de CRF mo2 xing2 zu3 cheng2 。
+29,这个模型取得了86分的F1分数。,zhe4 ge mo2 xing2 qu3 de2 le 86 fen1 de F1 fen1 shu4 。
+30,但是在数据集和建模方法方面都有一些局限性。,dan4 shi4 zai4 shu4 ju4 ji2 he2 jian4 mo2 fang1 fa3 fang1 mian4 dou1 you3 yi1 xie1 ju2 xian4 xing4 。
+31,该数据集只关注新闻的一个来源，并且仅包含头条新闻。,gai1 shu4 ju4 ji2 zhi3 guan1 zhu4 xin1 wen2 de yi2 ge4 lai2 yuan2 ， bing4 qie3 jin3 bao1 han2 tou2 tiao2 xin1 wen2 。
+32,此外，在训练集和测试集中出现的借词也有重叠。,ci3 wai4 ， zai4 xun4 lian4 ji2 he2 ce4 shi4 ji2 zhong1 chu1 xian4 de jie4 ci2 ye3 you3 chong2 die2 。
+33,这使我们无法评估建模方法是否可以实际概括到以前未见过的借词。,zhe4 shi3 wo3 men wu2 fa3 ping2 gu1 jian4 mo2 fang1 fa3 shi4 fou3 ke3 yi3 shi2 ji4 gai4 kuo4 dao4 yi3 qian2 wei4 jian4 guo4 de jie4 ci2 。
+34,因此，我们的目标是解决任务中的一些局限性。,yin1 ci3 ， wo3 men de mu4 biao1 shi4 jie3 jue2 ren4 wu4 zhong1 de yi1 xie1 ju2 xian4 xing4 。
+35,为此，首先我们创建了一个新的数据集。,wei4 ci3 ， shou3 xian1 wo3 men chuang4 jian4 le yi2 ge4 xin1 de shu4 ju4 ji2 。
+36,我们的目标是创建一个新的数据集，该数据集使用词汇借词进行注释，目的是创建一个尽可能困难的测试集。,wo3 men de mu4 biao1 shi4 chuang4 jian4 yi2 ge4 xin1 de shu4 ju4 ji2 ， gai1 shu4 ju4 ji2 shi3 yong4 ci2 hui4 jie4 ci2 jin4 xing2 zhu4 shi4 ， mu4 di4 shi4 chuang4 jian4 yi2 ge4 jin3 ke3 neng2 kun4 nan2 de ce4 shi4 ji2 。
+37,因此，训练集和测试集之间的单词和主题的重叠程度会很小。,yin1 ci3 ， xun4 lian4 ji2 he2 ce4 shi4 ji2 zhi1 jian1 de dan1 ci2 he2 zhu3 ti2 de chong2 die2 cheng2 du4 hui4 hen3 xiao3 。
+38,因此，测试集来自我们在训练集中看不到的来源和日期。,yin1 ci3 ， ce4 shi4 ji2 lai2 zi4 wo3 men zai4 xun4 lian4 ji2 zhong1 kan4 bu2 dao4 de lai2 yuan2 he2 ri4 qi1 。
+39,在这里大家可以看到，在时间上没有重叠。,zai4 zhe4 li3 da4 jia1 ke3 yi3 kan4 dao4 ， zai4 shi2 jian1 shang4 mei2 you3 chong2 die2 。
+40,而且，测试集的借词密度也很高。,er2 qie3 ， ce4 shi4 ji2 de jie4 ci2 mi4 du4 ye3 hen3 gao1 。
+41,给大家看一些数字：如果训练集每1000个令牌包含6六个借词，那么测试集每1000个令牌包含20个借词。,gei3 da4 jia1 kan4 yi1 xie1 shu4 zi4 ： ru2 guo3 xun4 lian4 ji2 mei3 1000 ge4 ling4 pai2 bao1 han2 6 liu4 ge4 jie4 ci2 ， na4 me ce4 shi4 ji2 mei3 1000 ge4 ling4 pai2 bao1 han2 20 ge4 jie4 ci2 。
+42,测试集包含了尽可能多的词汇表外的单词。,ce4 shi4 ji2 bao1 han2 le jin3 ke3 neng2 duo1 de ci2 hui4 biao3 wai4 de dan1 ci2 。
+43,事实上，测试集中92%的借词都是OOV。,shi4 shi2 shang4 ， ce4 shi4 ji2 zhong1 92% de jie4 ci2 dou1 shi4 OOV 。
+44,因此，在训练期间看不到它们。,yin1 ci3 ， zai4 xun4 lian4 qi1 jian1 kan4 bu2 dao4 ta1 men 。
+45,而语料库总的来说是由来自不同来源的西班牙报纸的文本集合而成的。,er2 yu3 liao4 ku4 zong3 de lai2 shuo1 shi4 you2 lai2 zi4 bu4 tong2 lai2 yuan2 de xi1 ban1 ya2 bao4 zhi3 de wen2 ben3 ji2 he2 er2 cheng2 de 。
+46,而且它是用两个标签手工注释的。,er2 qie3 ta1 shi4 yong4 liang3 ge4 biao1 qian1 shou3 gong1 zhu4 shi4 de 。
+47,一个标签用于注释英语词汇借词，这是西班牙语中的大多数词汇借词，然后另一个标签用于注释来自其他语言的借词。,yi2 ge4 biao1 qian1 yong4 yu2 zhu4 shi4 ying1 yu3 ci2 hui4 jie4 ci2 ， zhe4 shi4 xi1 ban1 ya2 yu3 zhong1 de da4 duo1 shu4 ci2 hui4 jie4 ci2 ， ran2 hou4 ling4 yi2 ge4 biao1 qian1 yong4 yu2 zhu4 shi4 lai2 zi4 qi2 ta1 yu3 yan2 de jie4 ci2 。
+48,我们使用CONLL格式和BIO编码，这样我们就可以编码单个令牌借词，比如app，或多个令牌借词，比如machine learning。,wo3 men shi3 yong4 CONLL ge2 shi4 he2 BIO bian1 ma3 ， zhe4 yang4 wo3 men jiu4 ke3 yi3 bian1 ma3 dan1 ge4 ling4 pai2 jie4 ci2 ， bi3 ru2 app ， huo4 duo1 ge4 ling4 pai2 jie4 ci2 ， bi3 ru2 machine   learning 。
+49,这些是语料库的数字。,zhe4 xie1 shi4 yu3 liao4 ku4 de shu4 zi4 。
+50,如大家所见，这相当于大约有37万个令牌。,ru2 da4 jia1 suo3 jian4 ， zhe4 xiang1 dang1 yu2 da4 yue1 you3 37 wan4 ge4 ling4 pai2 。
+51,这包含了被标记为英语的跨度数量和标记为其他借词的跨度数量，以及它们中有多少是独一无二的。,zhe4 bao1 han2 le bei4 biao1 ji4 wei4 ying1 yu3 de kua4 du4 shu4 liang4 he2 biao1 ji4 wei4 qi2 ta1 jie4 ci2 de kua4 du4 shu4 liang4 ， yi3 ji2 ta1 men zhong1 you3 duo1 shao3 shi4 du2 yi1 wu2 er4 de 。
+52,这里有几个关于数据集集合的例子。,zhe4 li3 you3 ji3 ge4 guan1 yu2 shu4 ju4 ji2 ji2 he2 de li4 zi 。
+53,正如大家所看到的，例如，在第一个例子中，我们有一个借词的批处理，这是一个多单词借词。,zheng4 ru2 da4 jia1 suo3 kan4 dao4 de ， li4 ru2 ， zai4 di4 yi2 ge4 li4 zi zhong1 ， wo3 men you3 yi2 ge4 jie4 ci2 de pi1 chu3 li3 ， zhe4 shi4 yi2 ge4 duo1 dan1 ci2 jie4 ci2 。
+54,而且我们已经使用BIO编码对其进行了注释。,er2 qie3 wo3 men yi3 jing1 shi3 yong4 BIO bian1 ma3 dui4 qi2 jin4 xing2 le zhu4 shi4 。
+55,因此，BIO用于西班牙语中的单词，而不是用于未借用的单词。,yin1 ci3 ， BIO yong4 yu2 xi1 ban1 ya2 yu3 zhong1 de dan1 ci2 ， er2 bu2 shi4 yong4 yu2 wei4 jie4 yong4 de dan1 ci2 。
+56,在这个第二个例子中，大家可以看到benching和crash这两个词也被标记为是从英语借来的。,zai4 zhe4 ge di4 er4 ge4 li4 zi zhong1 ， da4 jia1 ke3 yi3 kan4 dao4 benching he2 crash zhe4 liang3 ge4 ci2 ye3 bei4 biao1 ji4 wei4 shi4 cong2 ying1 yu3 jie4 lai2 de 。
+57,因此，一旦我们拥有了数据集，我们就为提取和检测这些词汇借词的任务探索了几个模型。,yin1 ci3 ， yi2 dan4 wo3 men yong1 you3 le shu4 ju4 ji2 ， wo3 men jiu4 wei4 ti2 qu3 he2 jian3 ce4 zhe4 xie1 ci2 hui4 jie4 ci2 de ren4 wu4 tan4 suo3 le ji3 ge4 mo2 xing2 。
+58,我们首先尝试的是条件随机场模型。,wo3 men shou3 xian1 chang2 shi4 de shi4 tiao2 jian4 sui2 ji1 chang3 mo2 xing2 。
+59,这是在之前工作中使用过的模型。,zhe4 shi4 zai4 zhi1 qian2 gong1 zuo4 zhong1 shi3 yong4 guo4 de mo2 xing2 。
+60,我们使用了与那次工作中相同的手工制作的特征。,wo3 men shi3 yong4 le yu3 na4 ci4 gong1 zuo4 zhong1 xiang1 tong2 de shou3 gong1 zhi4 zuo4 de te4 zheng1 。
+61,如大家所见，这些都是特征。,ru2 da4 jia1 suo3 jian4 ， zhe4 xie1 dou1 shi4 te4 zheng1 。
+62,这些都是二进制特征，例如大写的单词或令牌？,zhe4 xie1 dou1 shi4 er4 jin4 zhi4 te4 zheng1 ， li4 ru2 da4 xie3 de dan1 ci2 huo4 ling4 pai2 ？
+63,是标题标签吗？,shi4 biao1 ti2 biao1 qian1 ma ？
+64,是引号吗？,shi4 yin3 hao4 ma ？
+65,诸如此类的东西，这是人们在命名实体识别任务中所期望的特征类型。,zhu1 ru2 ci3 lei4 de dong1 xi1 ， zhe4 shi4 ren2 men zai4 ming4 ming2 shi2 ti3 shi2 bie2 ren4 wu4 zhong1 suo3 qi1 wang4 de te4 zheng1 lei4 xing2 。
+66,这就是我们得到的结果。,zhe4 jiu4 shi4 wo3 men de2 dao4 de jie2 guo3 。
+67,我们使用具有手工制作特征的CRF模型获得55分的F1分数。,wo3 men shi3 yong4 ju4 you3 shou3 gong1 zhi4 zuo4 te4 zheng1 de CRF mo2 xing2 huo4 de2 55 fen1 de F1 fen1 shu4 。
+68,与报告的86分F1分数相比，这是一个巨大的差异，F1分数是用相同的CRF模型，相同的特征，但是在不同的数据集上获得的结果，也用于西班牙语词汇借用检测。,yu3 bao4 gao4 de 86 fen1 F1 fen1 shu4 xiang1 bi3 ， zhe4 shi4 yi2 ge4 ju4 da4 de cha1 yi4 ， F1 fen1 shu4 shi4 yong4 xiang1 tong2 de CRF mo2 xing2 ， xiang1 tong2 de te4 zheng1 ， dan4 shi4 zai4 bu4 tong2 de shu4 ju4 ji2 shang4 huo4 de2 de jie2 guo3 ， ye3 yong4 yu2 xi1 ban1 ya2 yu3 ci2 hui4 jie4 yong4 jian3 ce4 。
+69,因此，这证明了我们创建的数据集更加困难，我们需要探索更复杂的模型用于这些任务。,yin1 ci3 ， zhe4 zheng4 ming2 le wo3 men chuang4 jian4 de shu4 ju4 ji2 geng4 jia1 kun4 nan2 ， wo3 men xu1 yao4 tan4 suo3 geng4 fu4 za2 de mo2 xing2 yong4 yu2 zhe4 xie1 ren4 wu4 。
+70,因此，我们测试了两个基于转换器的模型。,yin1 ci3 ， wo3 men ce4 shi4 le liang3 ge4 ji1 yu2 zhuan3 huan4 qi4 de mo2 xing2 。
+71,我们使用了BETO，这是一个单语BERT模型，针对西班牙语和多语言BERT训练的模型。,wo3 men shi3 yong4 le BETO ， zhe4 shi4 yi2 ge4 dan1 yu3 BERT mo2 xing2 ， zhen1 dui4 xi1 ban1 ya2 yu3 he2 duo1 yu3 yan2 BERT xun4 lian4 de mo2 xing2 。
+72,我们通过HuggingFace的转换器库使用这两个模型。,wo3 men tong1 guo4 HuggingFace de zhuan3 huan4 qi4 ku4 shi3 yong4 zhe4 liang3 ge4 mo2 xing2 。
+73,这就是我们得到的结果。,zhe4 jiu4 shi4 wo3 men de2 dao4 de jie2 guo3 。
+74,正如大家所看到的，多语言BERT在开发集和测试集以及所有指标上的表现都优于BETO。,zheng4 ru2 da4 jia1 suo3 kan4 dao4 de ， duo1 yu3 yan2 BERT zai4 kai1 fa1 ji2 he2 ce4 shi4 ji2 yi3 ji2 suo3 you3 zhi3 biao1 shang4 de biao3 xian4 dou1 you1 yu2 BETO 。
+75,正因为如此，我们有了一个比较的想法，CRF模型获得了82分。,zheng4 yin1 wei4 ru2 ci3 ， wo3 men you3 le yi2 ge4 bi3 jiao4 de xiang3 fa3 ， CRF mo2 xing2 huo4 de2 le 82 fen1 。
+76,CRF模型获得了55分，获得了55分的F1分数，而多语言BERT获得了82分，这是一个很大的差异。,CRF mo2 xing2 huo4 de2 le 55 fen1 ， huo4 de2 le 55 fen1 de F1 fen1 shu4 ， er2 duo1 yu3 yan2 BERT huo4 de2 le 82 fen1 ， zhe4 shi4 yi2 ge4 hen3 da4 de cha1 yi4 。
+77,所以，一旦我们得到了这些结果，我们就会问自己另一个问题，那就是，我们能否找到一个BiLSTM-CRF模型，为它提供不同类型的嵌入，嵌入对不同类型的语言信息进行编码，并执行优于基于转换器的模型获得的结果？,suo3 yi3 ， yi2 dan4 wo3 men de2 dao4 le zhe4 xie1 jie2 guo3 ， wo3 men jiu4 hui4 wen4 zi4 ji3 ling4 yi2 ge4 wen4 ti2 ， na4 jiu4 shi4 ， wo3 men neng2 fou3 zhao3 dao4 yi2 ge4 BiLSTM - CRF mo2 xing2 ， wei4 ta1 ti2 gong1 bu4 tong2 lei4 xing2 de qian4 ru4 ， qian4 ru4 dui4 bu4 tong2 lei4 xing2 de yu3 yan2 xin4 xi1 jin4 xing2 bian1 ma3 ， bing4 zhi2 xing2 you1 yu2 ji1 yu2 zhuan3 huan4 qi4 de mo2 xing2 huo4 de2 de jie2 guo3 ？
+78,因此，为了做到这一点，我们进行了一些初步实验，我们使用flare库通过BiLSTM-CRF模型运行这些实验。,yin1 ci3 ， wei4 le zuo4 dao4 zhe4 yi4 dian3 ， wo3 men jin4 xing2 le yi1 xie1 chu1 bu4 shi2 yan4 ， wo3 men shi3 yong4 flare ku4 tong1 guo4 BiLSTM - CRF mo2 xing2 yun4 xing2 zhe4 xie1 shi2 yan4 。
+79,我们尝试了不同类型的嵌入，比如基于转换器但也是快速的文本、字符嵌入等等。,wo3 men chang2 shi4 le bu4 tong2 lei4 xing2 de qian4 ru4 ， bi3 ru2 ji1 yu2 zhuan3 huan4 qi4 dan4 ye3 shi4 kuai4 su4 de wen2 ben3 、 zi4 fu2 qian4 ru4 deng3 deng3 。
+80,我们发现，基于转换器的嵌入比非情境化的嵌入表现得更好，英语BERT和西班牙语BETO嵌入的组合比多语言BERT嵌入表现得更好。,wo3 men fa1 xian4 ， ji1 yu2 zhuan3 huan4 qi4 de qian4 ru4 bi3 fei1 qing2 jing4 hua4 de qian4 ru4 biao3 xian4 de2 geng4 hao3 ， ying1 yu3 BERT he2 xi1 ban1 ya2 yu3 BETO qian4 ru4 de zu3 he2 bi3 duo1 yu3 yan2 BERT qian4 ru4 biao3 xian4 de2 geng4 hao3 。
+81,BPE嵌入产生了更好的F1，字符嵌入产生了更好的调用。,BPE qian4 ru4 chan3 sheng1 le geng4 hao3 de F1 ， zi4 fu2 qian4 ru4 chan3 sheng1 le geng4 hao3 de diao4 yong4 。
+82,考虑到这一点，这些是我们获得的表现最好的结果。,kao3 lv4 dao4 zhe4 yi4 dian3 ， zhe4 xie1 shi4 wo3 men huo4 de2 de biao3 xian4 zui4 hao3 de jie2 guo3 。
+83,两个模型均为使用flare的BiLSTM-CRF模型。,liang3 ge4 mo2 xing2 jun1 wei4 shi3 yong4 flare de BiLSTM - CRF mo2 xing2 。
+84,一个是BETO和BERT 嵌入和BPE，另一个是BETO和BERT嵌入和BPE，还有字符嵌入。,yi2 ge4 shi4 BETO he2 BERT   qian4 ru4 he2 BPE ， ling4 yi2 ge4 shi4 BETO he2 BERT qian4 ru4 he2 BPE ， hai2 you3 zi4 fu2 qian4 ru4 。
+85,最后一个是在测试集上产生最高F1分数的那个，尽管在开发集上的最高分数是由没有字符嵌入的那个获得的。,zui4 hou4 yi2 ge4 shi4 zai4 ce4 shi4 ji2 shang4 chan3 sheng1 zui4 gao1 F1 fen1 shu4 de na4 ge ， jin3 guan3 zai4 kai1 fa1 ji2 shang4 de zui4 gao1 fen1 shu4 shi4 you2 mei2 you3 zi4 fu2 qian4 ru4 de na4 ge huo4 de2 de 。
+86,请记住，我们使用多语言BERT获得的最佳结果是在开发集中获得了76分的F1分数，在测试集中获得了82分。,qing3 ji4 zhu4 ， wo3 men shi3 yong4 duo1 yu3 yan2 BERT huo4 de2 de zui4 jia1 jie2 guo3 shi4 zai4 kai1 fa1 ji2 zhong1 huo4 de2 le 76 fen1 de F1 fen1 shu4 ， zai4 ce4 shi4 ji2 zhong1 huo4 de2 le 82 fen1 。
+87,因此，与那些结果相比，这是一种进步。,yin1 ci3 ， yu3 na4 xie1 jie2 guo3 xiang1 bi3 ， zhe4 shi4 yi1 zhong3 jin4 bu4 。
+88,最后，我们问了自己另一个问题，那就是在语码转换中，词汇借用检测能否被框定为语言识别的迁移学习？,zui4 hou4 ， wo3 men wen4 le zi4 ji3 ling4 yi2 ge4 wen4 ti2 ， na4 jiu4 shi4 zai4 yu3 ma3 zhuan3 huan4 zhong1 ， ci2 hui4 jie4 yong4 jian3 ce4 neng2 fou3 bei4 kuang1 ding4 wei4 yu3 yan2 shi2 bie2 de qian1 yi2 xue2 xi2 ？
+89,因此，我们运行了使用flare运行的相同的BiLSTM-CRF模型，但我们使用了语码转换嵌入，而不是使用这些未调整的基于转换器的BETO和BERT嵌入。,yin1 ci3 ， wo3 men yun4 xing2 le shi3 yong4 flare yun4 xing2 de xiang1 tong2 de BiLSTM - CRF mo2 xing2 ， dan4 wo3 men shi3 yong4 le yu3 ma3 zhuan3 huan4 qian4 ru4 ， er2 bu2 shi4 shi3 yong4 zhe4 xie1 wei4 tiao2 zheng3 de ji1 yu2 zhuan3 huan4 qi4 de BETO he2 BERT qian4 ru4 。
+90,什么是语码转换嵌入？,shen2 me shi4 yu3 ma3 zhuan3 huan4 qian4 ru4 ？
+91,这些是经过微调的基于转换器的嵌入，这些嵌入已经在LinCE语码转换数据集的西班牙语英语部分经过预训练 用于 语言识别。,zhe4 xie1 shi4 jing1 guo4 wei1 diao4 de ji1 yu2 zhuan3 huan4 qi4 de qian4 ru4 ， zhe4 xie1 qian4 ru4 yi3 jing1 zai4 LinCE yu3 ma3 zhuan3 huan4 shu4 ju4 ji2 de xi1 ban1 ya2 yu3 ying1 yu3 bu4 fen4 jing1 guo4 yu4 xun4 lian4   yong4 yu2   yu3 yan2 shi2 bie2 。
+92,LinCE是一个关于语码转换的数据集，其中有一个关于西班牙语英语，西班牙语英语语码转换的部分。,LinCE shi4 yi2 ge4 guan1 yu2 yu3 ma3 zhuan3 huan4 de shu4 ju4 ji2 ， qi2 zhong1 you3 yi2 ge4 guan1 yu2 xi1 ban1 ya2 yu3 ying1 yu3 ， xi1 ban1 ya2 yu3 ying1 yu3 yu3 ma3 zhuan3 huan4 de bu4 fen4 。
+93,因此，我们给我们的BiLSTM-CRF提供了语码转换嵌入和可选的字符嵌入、BPE嵌入等等。,yin1 ci3 ， wo3 men gei3 wo3 men de BiLSTM - CRF ti2 gong1 le yu3 ma3 zhuan3 huan4 qian4 ru4 he2 ke3 xuan3 de zi4 fu2 qian4 ru4 、 BPE qian4 ru4 deng3 deng3 。
+94,我们得到的最好结果是84.22分，这是我们在测试集上尝试的所有模型中最高的分数。,wo3 men de2 dao4 de zui4 hao3 jie2 guo3 shi4 84.22 fen1 ， zhe4 shi4 wo3 men zai4 ce4 shi4 ji2 shang4 chang2 shi4 de suo3 you3 mo2 xing2 zhong1 zui4 gao1 de fen1 shu4 。
+95,尽管我们在开发集上获得的最好结果F1评分为79分，低于使用未调整嵌入的BiLSTM-CRF获得的最好结果。,jin3 guan3 wo3 men zai4 kai1 fa1 ji2 shang4 huo4 de2 de zui4 hao3 jie2 guo3 F1 ping2 fen1 wei4 79 fen1 ， di1 yu2 shi3 yong4 wei4 tiao2 zheng3 qian4 ru4 de BiLSTM - CRF huo4 de2 de zui4 hao3 jie2 guo3 。
+96,因此，从我们的工作中得出了一些结论。,yin1 ci3 ， cong2 wo3 men de gong1 zuo4 zhong1 de2 chu1 le yi1 xie1 jie2 lun4 。
+97,我们已经创建了一个新的西班牙语新闻专线数据集，使用未同化的词汇借词进行了注释。,wo3 men yi3 jing1 chuang4 jian4 le yi2 ge4 xin1 de xi1 ban1 ya2 yu3 xin1 wen2 zhuan1 xian4 shu4 ju4 ji2 ， shi3 yong4 wei4 tong2 hua4 de ci2 hui4 jie4 ci2 jin4 xing2 le zhu4 shi4 。
+98,与之前的资源相比，这个数据集的借词密度更高，并且OOV也更丰富。,yu3 zhi1 qian2 de zi1 yuan2 xiang1 bi3 ， zhe4 ge shu4 ju4 ji2 de jie4 ci2 mi4 du4 geng4 gao1 ， bing4 qie3 OOV ye3 geng4 feng1 fu4 。
+99,我们已经探索了四种类型的模型 用于 词汇借用检测。,wo3 men yi3 jing1 tan4 suo3 le si4 zhong3 lei4 xing2 de mo2 xing2   yong4 yu2   ci2 hui4 jie4 yong4 jian3 ce4 。
+100,呃。在错误分析方面，调用对于所有模型来说都是一个薄弱环节。,e4 。 zai4 cuo4 wu4 fen1 xi1 fang1 mian4 ， diao4 yong4 dui4 yu2 suo3 you3 mo2 xing2 lai2 shuo1 dou1 shi4 yi2 ge4 bo2 ruo4 huan2 jie2 。
+101,正如大家在这里看到的，一些常见的假阴性包括大写的借词，例如在英语和西班牙语中都存在的单词。,zheng4 ru2 da4 jia1 zai4 zhe4 li3 kan4 dao4 de ， yi1 xie1 chang2 jian4 de jia3 yin1 xing4 bao1 kuo4 da4 xie3 de jie4 ci2 ， li4 ru2 zai4 ying1 yu3 he2 xi1 ban1 ya2 yu3 zhong1 dou1 cun2 zai4 de dan1 ci2 。
+102,同样有趣的是，BPE嵌入似乎提高了F1分数。,tong2 yang4 you3 qu4 de shi4 ， BPE qian4 ru4 si4 hu1 ti2 gao1 le F1 fen1 shu4 。
+103,而字符嵌入似乎可以改善调用。,er2 zi4 fu2 qian4 ru4 si4 hu1 ke3 yi3 gai3 shan4 diao4 yong4 。
+104,这是一个有趣的发现，也许我们可以在未来的工作中探索。,zhe4 shi4 yi2 ge4 you3 qu4 de fa1 xian4 ， ye3 xu3 wo3 men ke3 yi3 zai4 wei4 lai2 de gong1 zuo4 zhong1 tan4 suo3 。
+105,呃。嗯，以上就是我要介绍的所有内容。,e4 。 n2 ， yi3 shang4 jiu4 shi4 wo3 yao4 jie4 shao4 de suo3 you3 nei4 rong2 。
+106,非常感谢大家的聆听。,fei1 chang2 gan3 xie4 da4 jia1 de ling2 ting1 。
+107,我叫Antoine。,wo3 jiao4 Antoine 。
+108,我是马萨诸塞大学阿默斯特分校的一名博士生。,wo3 shi4 ma3 sa4 zhu1 sai1 da4 xue2 a1 mo4 si1 te4 fen1 xiao4 de yi1 ming2 bo2 shi4 sheng1 。
+109,我将介绍我们的论文《KinyaBERT：一种形态学意识的基尼亚卢旺达语语言模型》。,wo3 jiang1 jie4 shao4 wo3 men de lun4 wen2 《 KinyaBERT ： yi1 zhong3 xing2 tai4 xue2 yi4 shi2 de ji1 ni2 ya4 lu2 wang4 da2 yu3 yu3 yan2 mo2 xing2 》 。
+110,今天，我将谈一谈这项研究的动机。,jin1 tian1 ， wo3 jiang1 tan2 yi1 tan2 zhe4 xiang4 yan2 jiu1 de dong4 ji1 。
+111,然后，我将详细介绍KinyaBERT模型的架构。,ran2 hou4 ， wo3 jiang1 xiang2 xi4 jie4 shao4 KinyaBERT mo2 xing2 de jia4 gou4 。
+112,然后我会谈谈我们的实验结果，最后得出一些结论。,ran2 hou4 wo3 hui4 tan2 tan2 wo3 men de shi2 yan4 jie2 guo3 ， zui4 hou4 de2 chu1 yi1 xie1 jie2 lun4 。
+113,我们都知道，最近的自然语言处理进步是通过使用预训练语言模型（如BERT ）实现的。,wo3 men dou1 zhi1 dao4 ， zui4 jin4 de zi4 ran2 yu3 yan2 chu3 li3 jin4 bu4 shi4 tong1 guo4 shi3 yong4 yu4 xun4 lian4 yu3 yan2 mo2 xing2 （ ru2 BERT   ） shi2 xian4 de 。
+114,然而，仍然存在许多限制。,ran2 er2 ， reng2 ran2 cun2 zai4 xu3 duo1 xian4 zhi4 。
+115,由于大多数形态学上丰富的语言所表达的形态学很复杂，我使用的普遍存在的字节对编码标记化算法无法提取有效表达所需的确切子词词汇单位，即意义语素。,you2 yu2 da4 duo1 shu4 xing2 tai4 xue2 shang4 feng1 fu4 de yu3 yan2 suo3 biao3 da2 de xing2 tai4 xue2 hen3 fu4 za2 ， wo3 shi3 yong4 de pu3 bian4 cun2 zai4 de zi4 jie2 dui4 bian1 ma3 biao1 ji4 hua4 suan4 fa3 wu2 fa3 ti2 qu3 you3 xiao4 biao3 da2 suo3 xu1 de que4 qie4 zi ci2 ci2 hui4 dan1 wei4 ， ji2 yi4 yi4 yu3 su4 。
+116,例如，这里我们有三个基尼亚卢旺达语单词，其中有几个语素，但BPE算法无法提取它们。,li4 ru2 ， zhe4 li3 wo3 men you3 san1 ge4 ji1 ni2 ya4 lu2 wang4 da2 yu3 dan1 ci2 ， qi2 zhong1 you3 ji3 ge4 yu3 su4 ， dan4 BPE suan4 fa3 wu2 fa3 ti2 qu3 ta1 men 。
+117,这是因为某些形态化规则产生不同的表面形式，隐藏了确切的词汇信息，而完全基于表面形式的BPE无法访问此词汇模型。,zhe4 shi4 yin1 wei4 mou3 xie1 xing2 tai4 hua4 gui1 ze2 chan3 sheng1 bu4 tong2 de biao3 mian4 xing2 shi4 ， yin3 cang2 le que4 qie4 de ci2 hui4 xin4 xi1 ， er2 wan2 quan2 ji1 yu2 biao3 mian4 xing2 shi4 de BPE wu2 fa3 fang3 wen4 ci3 ci2 hui4 mo2 xing2 。
+118,第二个挑战是，即使人们能够使用甲骨文形态化分析器，用语素替换BPE令牌也不足以表达形态学组合性。,di4 er4 ge4 tiao3 zhan4 shi4 ， ji2 shi3 ren2 men neng2 gou4 shi3 yong4 jia3 gu3 wen2 xing2 tai4 hua4 fen1 xi1 qi4 ， yong4 yu3 su4 ti4 huan4 BPE ling4 pai2 ye3 bu4 zu2 yi3 biao3 da2 xing2 tai4 xue2 zu3 he2 xing4 。
+119,这次研究涉及的第三个空白是，新的预训练语言模型通常是在高资源语言上进行评估的。,zhe4 ci4 yan2 jiu1 she4 ji2 de di4 san1 ge4 kong4 bai2 shi4 ， xin1 de yu4 xun4 lian4 yu3 yan2 mo2 xing2 tong1 chang2 shi4 zai4 gao1 zi1 yuan2 yu3 yan2 shang4 jin4 xing2 ping2 gu1 de 。
+120,我们还需要评估它们在低资源和多样化语言上的适用性。,wo3 men hai2 xu1 yao4 ping2 gu1 ta1 men zai4 di1 zi1 yuan2 he2 duo1 yang4 hua4 yu3 yan2 shang4 de shi4 yong4 xing4 。
+121,所以，我们提出KinyaBERT，它是BERT架构的一个简单但有效的改编，旨在更有效地处理形态上丰富的语言。,suo3 yi3 ， wo3 men ti2 chu1 KinyaBERT ， ta1 shi4 BERT jia4 gou4 de yi2 ge4 jian3 dan1 dan4 you3 xiao4 de gai3 bian1 ， zhi3 zai4 geng4 you3 xiao4 di4 chu3 li3 xing2 tai4 shang4 feng1 fu4 de yu3 yan2 。
+122,我们评估了基尼亚卢旺达语的KinyaBERT，这是一种低资源形态上丰富的语言，在东非和中非有超过1200万人使用。,wo3 men ping2 gu1 le ji1 ni2 ya4 lu2 wang4 da2 yu3 de KinyaBERT ， zhe4 shi4 yi1 zhong3 di1 zi1 yuan2 xing2 tai4 shang4 feng1 fu4 de yu3 yan2 ， zai4 dong1 fei1 he2 zhong1 fei1 you3 chao1 guo4 1200 wan4 ren2 shi3 yong4 。
+123,模型的输入是句子或文档。,mo2 xing2 de shu1 ru4 shi4 ju4 zi huo4 wen2 dang4 。
+124,例如这句，John twarahamubonye biradutangaza，意思是，我们惊讶地发现John在那里。,li4 ru2 zhe4 ju4 ， John   twarahamubonye   biradutangaza ， yi4 si shi4 ， wo3 men jing1 ya4 di4 fa1 xian4 John zai4 na4 li3 。
+125,正如大家所看到的，基尼亚卢旺达语单词包含几个语素，每个语素包含不同的信息。,zheng4 ru2 da4 jia1 suo3 kan4 dao4 de ， ji1 ni2 ya4 lu2 wang4 da2 yu3 dan1 ci2 bao1 han2 ji3 ge4 yu3 su4 ， mei3 ge4 yu3 su4 bao1 han2 bu4 tong2 de xin4 xi1 。
+126,所以，在我们的模型中，我们将这个句子或文档传递给形态分析器。,suo3 yi3 ， zai4 wo3 men de mo2 xing2 zhong1 ， wo3 men jiang1 zhe4 ge ju4 zi huo4 wen2 dang4 chuan2 di4 gei3 xing2 tai4 fen1 xi1 qi4 。
+127,然后生成包含在每个单词中的词素。,ran2 hou4 sheng1 cheng2 bao1 han2 zai4 mei3 ge4 dan1 ci2 zhong1 de ci2 su4 。
+128,语素通常由词干和零个或多个词缀组成。,yu3 su4 tong1 chang2 you2 ci2 gan4 he2 ling2 ge4 huo4 duo1 ge4 ci2 zhui4 zu3 cheng2 。
+129,词缀可以表示动词中的时态、方面、主语或宾语，更多时候与班图语的名词类主语和宾语有关。,ci2 zhui4 ke3 yi3 biao3 shi4 dong4 ci2 zhong1 de shi2 tai4 、 fang1 mian4 、 zhu3 yu3 huo4 bin1 yu3 ， geng4 duo1 shi2 hou4 yu3 ban1 tu2 yu3 de ming2 ci2 lei4 zhu3 yu3 he2 bin1 yu3 you3 guan1 。
+130,形态分析器还为每个单词生成语音标签的一部分。,xing2 tai4 fen1 xi1 qi4 hai2 wei4 mei3 ge4 dan1 ci2 sheng1 cheng2 yu3 yin1 biao1 qian1 de yi1 bu4 fen4 。
+131,在这一步之后，我们为语音标签的部分进行嵌入。,zai4 zhe4 yi1 bu4 zhi1 hou4 ， wo3 men wei4 yu3 yin1 biao1 qian1 de bu4 fen4 jin4 xing2 qian4 ru4 。
+132,词缀的嵌入。,ci2 zhui4 de qian4 ru4 。
+133,以及词干的嵌入。,yi3 ji2 ci2 gan4 de qian4 ru4 。
+134,这些是形态学层面的，这些是形态学层面的嵌入。,zhe4 xie1 shi4 xing2 tai4 xue2 ceng2 mian4 de ， zhe4 xie1 shi4 xing2 tai4 xue2 ceng2 mian4 de qian4 ru4 。
+135,然后，我们将这些嵌入通过形态学编码器传递，这是一个独立应用于每个单词的小型转换器编码器。,ran2 hou4 ， wo3 men jiang1 zhe4 xie1 qian4 ru4 tong1 guo4 xing2 tai4 xue2 bian1 ma3 qi4 chuan2 di4 ， zhe4 shi4 yi2 ge4 du2 li4 ying4 yong4 yu2 mei3 ge4 dan1 ci2 de xiao3 xing2 zhuan3 huan4 qi4 bian1 ma3 qi4 。
+136,它们的输出是情境化的向量，每个单词都有形态化的信息。,ta1 men de shu1 chu1 shi4 qing2 jing4 hua4 de xiang4 liang4 ， mei3 ge4 dan1 ci2 dou1 you3 xing2 tai4 hua4 de xin4 xi1 。
+137,现在，我们进行组合，其中与语音部分相对应的形态化嵌入与词干连接在一起。,xian4 zai4 ， wo3 men jin4 xing2 zu3 he2 ， qi2 zhong1 yu3 yu3 yin1 bu4 fen4 xiang1 dui4 ying1 de xing2 tai4 hua4 qian4 ru4 yu3 ci2 gan4 lian2 jie1 zai4 yi4 qi3 。
+138,我们进一步将它们与句子级别的另一个词干嵌入连接起来。,wo3 men jin4 yi2 bu4 jiang1 ta1 men yu3 ju4 zi ji2 bie2 de ling4 yi2 ge4 ci2 gan4 qian4 ru4 lian2 jie1 qi3 lai2 。
+139,然后，我们对主句子或文档编码器形成一个输入。,ran2 hou4 ， wo3 men dui4 zhu3 ju4 zi huo4 wen2 dang4 bian1 ma3 qi4 xing2 cheng2 yi2 ge4 shu1 ru4 。
+140,最终输出是情境化嵌入，可用于下游自然语言处理任务。,zui4 zhong1 shu1 chu1 shi4 qing2 jing4 hua4 qian4 ru4 ， ke3 yong4 yu2 xia4 you2 zi4 ran2 yu3 yan2 chu3 li3 ren4 wu4 。
+141,对于形态分析器，我们使用有限状态二级形态学原则，并根据基尼亚卢旺达语语言定制实现。,dui4 yu2 xing2 tai4 fen1 xi1 qi4 ， wo3 men shi3 yong4 you3 xian4 zhuang4 tai4 er4 ji2 xing2 tai4 xue2 yuan2 ze2 ， bing4 gen1 ju4 ji1 ni2 ya4 lu2 wang4 da2 yu3 yu3 yan2 ding4 zhi4 shi2 xian4 。
+142,我们有效地对所有基尼亚卢旺达语单词的形态进行建模，包括动词、名词、指示和所有格代词、数字等等。,wo3 men you3 xiao4 di4 dui4 suo3 you3 ji1 ni2 ya4 lu2 wang4 da2 yu3 dan1 ci2 de xing2 tai4 jin4 xing2 jian4 mo2 ， bao1 kuo4 dong4 ci2 、 ming2 ci2 、 zhi3 shi4 he2 suo3 you3 ge2 dai4 ci2 、 shu4 zi4 deng3 deng3 。
+143,我们使用语音标记算法的无监督部分。,wo3 men shi3 yong4 yu3 yin1 biao1 ji4 suan4 fa3 de wu2 jian1 du1 bu4 fen4 。
+144,一阶因子模型用于说明形态学概率，基本上是由形态分析器分配的概率。,yi1 jie1 yin1 zi mo2 xing2 yong4 yu2 shuo1 ming2 xing2 tai4 xue2 gai4 lv4 ， ji1 ben3 shang4 shi4 you2 xing2 tai4 fen1 xi1 qi4 fen1 pei4 de gai4 lv4 。
+145,我们还考虑了部分语音标签的优先顺序，以及输入单词中存在的句法协议。,wo3 men hai2 kao3 lv4 le bu4 fen4 yu3 yin1 biao1 qian1 de you1 xian1 shun4 xu4 ， yi3 ji2 shu1 ru4 dan1 ci2 zhong1 cun2 zai4 de ju4 fa3 xie2 yi4 。
+146,部分语音标记器使用bidi双向推理，这种方法改进了更经常用于解码的Viterbi算法。,bu4 fen4 yu3 yin1 biao1 ji4 qi4 shi3 yong4 bidi shuang1 xiang4 tui1 li3 ， zhe4 zhong3 fang1 fa3 gai3 jin4 le geng4 jing1 chang2 yong4 yu2 jie3 ma3 de Viterbi suan4 fa3 。
+147,这里有一些注释对于位置编码。,zhe4 li3 you3 yi1 xie1 zhu4 shi4 dui4 yu2 wei4 zhi4 bian1 ma3 。
+148,第一，形态学编码器不使用任何位置编码。,di4 yi1 ， xing2 tai4 xue2 bian1 ma3 qi4 bu4 shi3 yong4 ren4 he2 wei4 zhi4 bian1 ma3 。
+149,这是因为每个语素在形态化模型中占据了一个已知的位置。,zhe4 shi4 yin1 wei4 mei3 ge4 yu3 su4 zai4 xing2 tai4 hua4 mo2 xing2 zhong1 zhan4 ju4 le yi2 ge4 yi3 zhi1 de wei4 zhi4 。
+150,因此，当给出语素时，位置信息是固有的。,yin1 ci3 ， dang1 gei3 chu1 yu3 su4 shi2 ， wei4 zhi4 xin4 xi1 shi4 gu4 you3 de 。
+151,第二，句子编码器使用所谓的不受约束的相对位置嵌入，这是最近在ICLR会议上发表的。,di4 er4 ， ju4 zi bian1 ma3 qi4 shi3 yong4 suo3 wei4 de bu4 shou4 yue1 shu4 de xiang1 dui4 wei4 zhi4 qian4 ru4 ， zhe4 shi4 zui4 jin4 zai4 ICLR hui4 yi4 shang4 fa1 biao3 de 。
+152,这种位置嵌入本质上将位置相关性从令牌分离到令牌注意力计算。,zhe4 zhong3 wei4 zhi4 qian4 ru4 ben3 zhi4 shang4 jiang4 wei4 zhi4 xiang1 guan1 xing4 cong2 ling4 pai2 fen1 li2 dao4 ling4 pai2 zhu4 yi4 li4 ji4 suan4 。
+153,与BERT类似，我们使用掩码语言模型预训练目标。,yu3 BERT lei4 si4 ， wo3 men shi3 yong4 yan3 ma3 yu3 yan2 mo2 xing2 yu4 xun4 lian4 mu4 biao1 。
+154,从本质上讲，我们必须预测与单词相关的词干和词缀。,cong2 ben3 zhi4 shang4 jiang3 ， wo3 men bi4 xu1 yu4 ce4 yu3 dan1 ci2 xiang1 guan1 de ci2 gan4 he2 ci2 zhui4 。
+155,在预训练期间，所有单词的15%被认为用于预测，其中80%被屏蔽，10%与随机单词交换，10%保持不变。,zai4 yu4 xun4 lian4 qi1 jian1 ， suo3 you3 dan1 ci2 de 15% bei4 ren4 wei2 yong4 yu2 yu4 ce4 ， qi2 zhong1 80% bei4 ping2 bi4 ， 10% yu3 sui2 ji1 dan1 ci2 jiao1 huan4 ， 10% bao3 chi2 bu4 bian4 。
+156,对于词缀预测，我们面临一些多标签分类问题。,dui4 yu2 ci2 zhui4 yu4 ce4 ， wo3 men mian4 lin2 yi1 xie1 duo1 biao1 qian1 fen1 lei4 wen4 ti2 。
+157,为此，我们要么将词缀组合成固定数量的集合，并将该集合预测为一个类标签。,wei4 ci3 ， wo3 men yao4 me jiang1 ci2 zhui4 zu3 he2 cheng2 gu4 ding4 shu4 liang4 de ji2 he2 ， bing4 jiang1 gai1 ji2 he2 yu4 ce4 wei4 yi2 ge4 lei4 biao1 qian1 。
+158,另一种选择是预测词缀概率向量。,ling4 yi1 zhong3 xuan3 ze2 shi4 yu4 ce4 ci2 zhui4 gai4 lv4 xiang4 liang4 。
+159,我们在实验中对这两种方法进行了评估。,wo3 men zai4 shi2 yan4 zhong1 dui4 zhe4 liang3 zhong3 fang1 fa3 jin4 xing2 le ping2 gu1 。
+160,我们用大约2.5千兆字节的基尼亚卢旺达语文本对KinyaBERT进行预训练，并将其与三个基线模型进行比较。,wo3 men yong4 da4 yue1 2.5 qian1 zhao4 zi4 jie2 de ji1 ni2 ya4 lu2 wang4 da2 yu3 wen2 ben3 dui4 KinyaBERT jin4 xing2 yu4 xun4 lian4 ， bing4 jiang1 qi2 yu3 san1 ge4 ji1 xian4 mo2 xing2 jin4 xing2 bi3 jiao4 。
+161,一个是称为XLM-R的多语言模型，它是在由多种语言组成的大型文本语料库上训练的。,yi2 ge4 shi4 cheng1 wei2 XLM - R de duo1 yu3 yan2 mo2 xing2 ， ta1 shi4 zai4 you2 duo1 zhong3 yu3 yan2 zu3 cheng2 de da4 xing2 wen2 ben3 yu3 liao4 ku4 shang4 xun4 lian4 de 。
+162,另外两个基线是使用字节对编码算法或使用形态分析而不使用两层转换器编码器架构对同一基尼亚卢旺达语文本进行预训练的。,ling4 wai4 liang3 ge4 ji1 xian4 shi4 shi3 yong4 zi4 jie2 dui4 bian1 ma3 suan4 fa3 huo4 shi3 yong4 xing2 tai4 fen1 xi1 er2 bu4 shi3 yong4 liang3 ceng2 zhuan3 huan4 qi4 bian1 ma3 qi4 jia4 gou4 dui4 tong2 yi1 ji1 ni2 ya4 lu2 wang4 da2 yu3 wen2 ben3 jin4 xing2 yu4 xun4 lian4 de 。
+163,所有模型都是在基础架构中配置的，基础架构的参数大约在100到1000万之间，基尼亚卢旺达语和KinyaBERT使用的参数数量最少。,suo3 you3 mo2 xing2 dou1 shi4 zai4 ji1 chu3 jia4 gou4 zhong1 pei4 zhi4 de ， ji1 chu3 jia4 gou4 de can1 shu4 da4 yue1 zai4 100 dao4 1000 wan4 zhi1 jian1 ， ji1 ni2 ya4 lu2 wang4 da2 yu3 he2 KinyaBERT shi3 yong4 de can1 shu4 shu4 liang4 zui4 shao3 。
+164,除多语言外，所有模型都经过预训练用于32000梯度更新，每批次的批量大小为2560序列。,chu2 duo1 yu3 yan2 wai4 ， suo3 you3 mo2 xing2 dou1 jing1 guo4 yu4 xun4 lian4 yong4 yu2 32000 ti1 du4 geng1 xin1 ， mei3 pi1 ci4 de pi1 liang4 da4 xiao3 wei4 2560 xu4 lie4 。
+165,我们在三组任务上评估预训练模型。,wo3 men zai4 san1 zu3 ren4 wu4 shang4 ping2 gu1 yu4 xun4 lian4 mo2 xing2 。
+166,其中一个是GLUE基准，它经常用于评估预训练语言模型的有效性。,qi2 zhong1 yi2 ge4 shi4 GLUE ji1 zhun3 ， ta1 jing1 chang2 yong4 yu2 ping2 gu1 yu4 xun4 lian4 yu3 yan2 mo2 xing2 de you3 xiao4 xing4 。
+167,我们通过使用Google翻译将原始基准数据翻译成基尼亚卢旺达语来获得GLUE基准数据。,wo3 men tong1 guo4 shi3 yong4 Google fan1 yi4 jiang1 yuan2 shi3 ji1 zhun3 shu4 ju4 fan1 yi4 cheng2 ji1 ni2 ya4 lu2 wang4 da2 yu3 lai2 huo4 de2 GLUE ji1 zhun3 shu4 ju4 。
+168,第二个任务是基尼亚卢旺达语命名实体识别基准，这是一个由训练有素的母语使用者注释的高质量数据集。,di4 er4 ge4 ren4 wu4 shi4 ji1 ni2 ya4 lu2 wang4 da2 yu3 ming4 ming2 shi2 ti3 shi2 bie2 ji1 zhun3 ， zhe4 shi4 yi2 ge4 you2 xun4 lian4 you3 su4 de mu3 yu3 shi3 yong4 zhe3 zhu4 shi4 de gao1 zhi4 liang4 shu4 ju4 ji2 。
+169,第三个是新闻分类任务，我们从几个网站中提取新闻文章，并收集作者分配的分类标签，然后基本上尝试预测相同的类别。,di4 san1 ge4 shi4 xin1 wen2 fen1 lei4 ren4 wu4 ， wo3 men cong2 ji3 ge4 wang3 zhan4 zhong1 ti2 qu3 xin1 wen2 wen2 zhang1 ， bing4 shou1 ji2 zuo4 zhe3 fen1 pei4 de fen1 lei4 biao1 qian1 ， ran2 hou4 ji1 ben3 shang4 chang2 shi4 yu4 ce4 xiang1 tong2 de lei4 bie2 。
+170,现在我们来看看结果。,xian4 zai4 wo3 men lai2 kan4 kan4 jie2 guo3 。
+171,对于GLUE基准，我们发现KinyaBERT始终优于基线模型。,dui4 yu2 GLUE ji1 zhun3 ， wo3 men fa1 xian4 KinyaBERT shi3 zhong1 you1 yu2 ji1 xian4 mo2 xing2 。
+172,在这里，我们展示了十次微调运行的平均表现。,zai4 zhe4 li3 ， wo3 men zhan3 shi4 le shi2 ci4 wei1 diao4 yun4 xing2 de ping2 jun1 biao3 xian4 。
+173,我们还对Google翻译生成的翻译进行了用户评估。,wo3 men hai2 dui4 Google fan1 yi4 sheng1 cheng2 de fan1 yi4 jin4 xing2 le yong4 hu4 ping2 gu1 。
+174,基本上，用户用户对大约6000个例子进行了评分，按照从1到4的等级进行评分，评估翻译的质量。,ji1 ben3 shang4 ， yong4 hu4 yong4 hu4 dui4 da4 yue1 6000 ge4 li4 zi jin4 xing2 le ping2 fen1 ， an4 zhao4 cong2 1 dao4 4 de deng3 ji2 jin4 xing2 ping2 fen1 ， ping2 gu1 fan1 yi4 de zhi4 liang4 。
+175,其结果是，许多翻译是杂乱无章的。,qi2 jie2 guo3 shi4 ， xu3 duo1 fan1 yi4 shi4 za2 luan4 wu2 zhang1 de 。
+176,但是，所有模型都必须应对相同的翻译噪声，并且模型之间的相对性能仍然是值得注意的重要因素。,dan4 shi4 ， suo3 you3 mo2 xing2 dou1 bi4 xu1 ying4 dui4 xiang1 tong2 de fan1 yi4 zao4 sheng1 ， bing4 qie3 mo2 xing2 zhi1 jian1 de xiang1 dui4 xing4 neng2 reng2 ran2 shi4 zhi2 de zhu4 yi4 de zhong4 yao4 yin1 su4 。
+177,对于命名实体识别任务，我们还发现KinyaBERT给出的表现最好，并且词缀分布回归变体表现最佳。,dui4 yu2 ming4 ming2 shi2 ti3 shi2 bie2 ren4 wu4 ， wo3 men hai2 fa1 xian4 KinyaBERT gei3 chu1 de biao3 xian4 zui4 hao3 ， bing4 qie3 ci2 zhui4 fen1 bu4 hui2 gui1 bian4 ti3 biao3 xian4 zui4 jia1 。
+178,这些结果也是十微调运行的平均值。,zhe4 xie1 jie2 guo3 ye3 shi4 shi2 wei1 diao4 yun4 xing2 de ping2 jun1 zhi2 。
+179,对于新闻分类任务，我们发现结果好坏参半。,dui4 yu2 xin1 wen2 fen1 lei4 ren4 wu4 ， wo3 men fa1 xian4 jie2 guo3 hao3 huai4 can1 ban4 。
+180,之前关于基尼亚卢旺达语文本分类的工作发现，简单的关键词检测就足以解决这个特定的任务。,zhi1 qian2 guan1 yu2 ji1 ni2 ya4 lu2 wang4 da2 yu3 wen2 ben3 fen1 lei4 de gong1 zuo4 fa1 xian4 ， jian3 dan1 de guan1 jian4 ci2 jian3 ce4 jiu4 zu2 yi3 jie3 jue2 zhe4 ge te4 ding4 de ren4 wu4 。
+181,因此，使用预训练语言模型的收益较少。,yin1 ci3 ， shi3 yong4 yu4 xun4 lian4 yu3 yan2 mo2 xing2 de shou1 yi4 jiao4 shao3 。
+182,关于新闻分类这个特殊任务。,guan1 yu2 xin1 wen2 fen1 lei4 zhe4 ge te4 shu1 ren4 wu4 。
+183,我们还进行了一项消融研究，看看是否有其他结构可以提高表现。,wo3 men hai2 jin4 xing2 le yi1 xiang4 xiao1 rong2 yan2 jiu1 ， kan4 kan4 shi4 fou3 you3 qi2 ta1 jie2 gou4 ke3 yi3 ti2 gao1 biao3 xian4 。
+184,对于GLUE基准，我们发现使用词缀集始终表现更好，而词缀概率回归目标在命名实体识别上产生最佳表现。,dui4 yu2 GLUE ji1 zhun3 ， wo3 men fa1 xian4 shi3 yong4 ci2 zhui4 ji2 shi3 zhong1 biao3 xian4 geng4 hao3 ， er2 ci2 zhui4 gai4 lv4 hui2 gui1 mu4 biao1 zai4 ming4 ming2 shi2 ti3 shi2 bie2 shang4 chan3 sheng1 zui4 jia1 biao3 xian4 。
+185,此外，通过查看微调的低分数，我们发现KinyaBERT在大多数情况下具有更好的收敛性。,ci3 wai4 ， tong1 guo4 cha2 kan4 wei1 diao4 de di1 fen1 shu4 ， wo3 men fa1 xian4 KinyaBERT zai4 da4 duo1 shu4 qing2 kuang4 xia4 ju4 you3 geng4 hao3 de shou1 lian3 xing4 。
+186,总之，这项工作已经证明了在预训练语言模型中明确使用形态学信息的有效性。,zong3 zhi1 ， zhe4 xiang4 gong1 zuo4 yi3 jing1 zheng4 ming2 le zai4 yu4 xun4 lian4 yu3 yan2 mo2 xing2 zhong1 ming2 que4 shi3 yong4 xing2 tai4 xue2 xin4 xi1 de you3 xiao4 xing4 。
+187,所提出的两层转换器编码器架构能够捕获形态学复杂性形态学组合性，这是形态学丰富语言的一个重要方面。,suo3 ti2 chu1 de liang3 ceng2 zhuan3 huan4 qi4 bian1 ma3 qi4 jia4 gou4 neng2 gou4 bu3 huo4 xing2 tai4 xue2 fu4 za2 xing4 xing2 tai4 xue2 zu3 he2 xing4 ， zhe4 shi4 xing2 tai4 xue2 feng1 fu4 yu3 yan2 de yi2 ge4 zhong4 yao4 fang1 mian4 。
+188,这些发现应该能激发对形态学感知语言预训练语言模型的进一步研究。,zhe4 xie1 fa1 xian4 ying1 gai1 neng2 ji1 fa1 dui4 xing2 tai4 xue2 gan3 zhi1 yu3 yan2 yu4 xun4 lian4 yu3 yan2 mo2 xing2 de jin4 yi2 bu4 yan2 jiu1 。
+189,大家好，我叫Michał Pietruszka，我很高兴向大家介绍这篇题为《用可训练的表示池来对转换器模型进行稀疏化》的论文。,da4 jia1 hao3 ， wo3 jiao4 Micha ł   Pietruszka ， wo3 hen3 gao1 xing4 xiang4 da4 jia1 jie4 shao4 zhe4 pian1 ti2 wei4 《 yong4 ke3 xun4 lian4 de biao3 shi4 chi2 lai2 dui4 zhuan3 huan4 qi4 mo2 xing2 jin4 xing2 xi1 shu1 hua4 》 de lun4 wen2 。
+190,这是ApplicaAI与Lukasz Borchmann和Lukasz Garncarek合作完成的一项工作。,zhe4 shi4 ApplicaAI yu3 Lukasz   Borchmann he2 Lukasz   Garncarek he2 zuo4 wan2 cheng2 de yi1 xiang4 gong1 zuo4 。
+191,让我先谈谈我们的工作目标。,rang4 wo3 xian1 tan2 tan2 wo3 men de gong1 zuo4 mu4 biao1 。
+192,我们的方法在考虑长输入的情况下效果不错。,wo3 men de fang1 fa3 zai4 kao3 lv4 zhang3 shu1 ru4 de qing2 kuang4 xia4 xiao4 guo3 bu4 cuo4 。
+193,粗略地说，这意味着超过2000个令牌的任务订单和输入，并且目标比提供的输入要短。,cu1 lve4 di4 shuo1 ， zhe4 yi4 wei4 zhe chao1 guo4 2000 ge4 ling4 pai2 de ren4 wu4 ding4 dan1 he2 shu1 ru4 ， bing4 qie3 mu4 biao1 bi3 ti2 gong1 de shu1 ru4 yao4 duan3 。
+194,这在自然语言处理中有一些具体的应用。,zhe4 zai4 zi4 ran2 yu3 yan2 chu3 li3 zhong1 you3 yi1 xie1 ju4 ti3 de ying4 yong4 。
+195,例如，可以想象，给定一份很长的文档，需要对其进行总结、分类，回答有关它的问题，提取信息或一些关键短语。,li4 ru2 ， ke3 yi3 xiang3 xiang4 ， gei3 ding4 yi1 fen4 hen3 zhang3 de wen2 dang4 ， xu1 yao4 dui4 qi2 jin4 xing2 zong3 jie2 、 fen1 lei4 ， hui2 da2 you3 guan1 ta1 de wen4 ti2 ， ti2 qu3 xin4 xi1 huo4 yi1 xie1 guan1 jian4 duan3 yu3 。
+196,让我回顾一下普通的转换器，以及我们和它的注意力复杂性问题，这取决于输入行的平方。,rang4 wo3 hui2 gu4 yi1 xia4 pu3 tong1 de zhuan3 huan4 qi4 ， yi3 ji2 wo3 men he2 ta1 de zhu4 yi4 li4 fu4 za2 xing4 wen4 ti2 ， zhe4 qu3 jue2 yu2 shu1 ru4 xing2 de ping2 fang1 。
+197,在普通的转换器中，在完全注意力连通的情况下，必须计算每个令牌与其他令牌之间的关系。,zai4 pu3 tong1 de zhuan3 huan4 qi4 zhong1 ， zai4 wan2 quan2 zhu4 yi4 li4 lian2 tong1 de qing2 kuang4 xia4 ， bi4 xu1 ji4 suan4 mei3 ge4 ling4 pai2 yu3 qi2 ta1 ling4 pai2 zhi1 jian1 de guan1 xi4 。
+198,注意力的计算复杂性，这取决于层l的数量，序列长度n，另一个序列长度以及表示的维度。,zhu4 yi4 li4 de ji4 suan4 fu4 za2 xing4 ， zhe4 qu3 jue2 yu2 ceng2 l de shu4 liang4 ， xu4 lie4 chang2 du4 n ， ling4 yi2 ge4 xu4 lie4 chang2 du4 yi3 ji2 biao3 shi4 de wei2 du4 。
+199,类似地，在解码器的交叉注意力中，对于右侧的这张图片，这里唯一的区别是，在这种情况下，目标令牌正在关注输入令牌。,lei4 si4 di4 ， zai4 jie3 ma3 qi4 de jiao1 cha1 zhu4 yi4 li4 zhong1 ， dui4 yu2 you4 ce4 de zhe4 zhang1 tu2 pian4 ， zhe4 li3 wei2 yi1 de qu1 bie2 shi4 ， zai4 zhe4 zhong3 qing2 kuang4 xia4 ， mu4 biao1 ling4 pai2 zheng4 zai4 guan1 zhu4 shu1 ru4 ling4 pai2 。
+200,这也可以从这个公式中看出来。,zhe4 ye3 ke3 yi3 cong2 zhe4 ge gong1 shi4 zhong1 kan4 chu1 lai2 。
+201,BLEU分数表示必须计算的关系。,BLEU fen1 shu4 biao3 shi4 bi4 xu1 ji4 suan4 de guan1 xi4 。
+202,在完全注意力的情况下，我们需要计算输入 序列中的每个关系。,zai4 wan2 quan2 zhu4 yi4 li4 de qing2 kuang4 xia4 ， wo3 men xu1 yao4 ji4 suan4 shu1 ru4   xu4 lie4 zhong1 de mei3 ge4 guan1 xi4 。
+203,现在，我们看看当我们有一个分块编码器时会发生什么，该编码器通过限制令牌连接来工作，这样它们只能看到附近的其他令牌。,xian4 zai4 ， wo3 men kan4 kan4 dang1 wo3 men you3 yi2 ge4 fen1 kuai4 bian1 ma3 qi4 shi2 hui4 fa1 sheng1 shen2 me ， gai1 bian1 ma3 qi4 tong1 guo4 xian4 zhi4 ling4 pai2 lian2 jie1 lai2 gong1 zuo4 ， zhe4 yang4 ta1 men zhi3 neng2 kan4 dao4 fu4 jin4 de qi2 ta1 ling4 pai2 。
+204,文本是以块的形式读取的，这可以大大减少编码器端的计算数量，但并不能提高解码器的交叉注意力，因为无论如何，每个输入令牌都会传递给解码器。,wen2 ben3 shi4 yi3 kuai4 de xing2 shi4 du2 qu3 de ， zhe4 ke3 yi3 da4 da4 jian3 shao3 bian1 ma3 qi4 duan1 de ji4 suan4 shu4 liang4 ， dan4 bing4 bu4 neng2 ti2 gao1 jie3 ma3 qi4 de jiao1 cha1 zhu4 yi4 li4 ， yin1 wei4 wu2 lun4 ru2 he2 ， mei3 ge4 shu1 ru4 ling4 pai2 dou1 hui4 chuan2 di4 gei3 jie3 ma3 qi4 。
+205,这种方法通常被称为解码器中的融合。,zhe4 zhong3 fang1 fa3 tong1 chang2 bei4 cheng1 wei2 jie3 ma3 qi4 zhong1 de rong2 he2 。
+206,这里的改进可以解释为将n的一个依赖关系更改为另一个表示块大小的常数m。,zhe4 li3 de gai3 jin4 ke3 yi3 jie3 shi4 wei4 jiang1 n de yi2 ge4 yi1 lai4 guan1 xi4 geng4 gai3 wei2 ling4 yi2 ge4 biao3 shi4 kuai4 da4 xiao3 de chang2 shu4 m 。
+207,我们的主要观察结果是，大多数令牌与各种任务都是不相关的，几乎可以完全忽略。这一点在幻灯片上得到了例证。,wo3 men de zhu3 yao4 guan1 cha2 jie2 guo3 shi4 ， da4 duo1 shu4 ling4 pai2 yu3 ge4 zhong3 ren4 wu4 dou1 shi4 bu4 xiang1 guan1 de ， ji1 hu1 ke3 yi3 wan2 quan2 hu1 lve4 。 zhe4 yi4 dian3 zai4 huan4 deng1 pian4 shang4 de2 dao4 le li4 zheng4 。
+208,输入的唯一部分与期望的输出相关。,shu1 ru4 de wei2 yi1 bu4 fen4 yu3 qi1 wang4 de shu1 chu1 xiang1 guan1 。
+209,例如，,li4 ru2 ，
+210,阅读一篇文章时，可以先用荧光笔标出最重要的部分，然后只从中间阶段开始根据这一部分写出摘要。,yue4 du2 yi1 pian1 wen2 zhang1 shi2 ， ke3 yi3 xian1 yong4 ying2 guang1 bi3 biao1 chu1 zui4 zhong4 yao4 de bu4 fen4 ， ran2 hou4 zhi3 cong2 zhong1 jian1 jie1 duan4 kai1 shi3 gen1 ju4 zhe4 yi1 bu4 fen4 xie3 chu1 zhai1 yao4 。
+211,因此，突出显示和决定当前令牌是否对生成摘要至关重要的成本而言是便宜的，并且仅取决于令牌的表示。,yin1 ci3 ， tu1 chu1 xian3 shi4 he2 jue2 ding4 dang1 qian2 ling4 pai2 shi4 fou3 dui4 sheng1 cheng2 zhai1 yao4 zhi4 guan1 zhong4 yao4 de cheng2 ben3 er2 yan2 shi4 pian2 yi de ， bing4 qie3 jin3 qu3 jue2 yu2 ling4 pai2 de biao3 shi4 。
+212,突出显示的令牌可以进行池化。,tu1 chu1 xian3 shi4 de ling4 pai2 ke3 yi3 jin4 xing2 chi2 hua4 。
+213,多亏了我们的top k运算符，其成本可以忽略不计。,duo1 kui1 le wo3 men de top   k yun4 suan4 fu2 ， qi2 cheng2 ben3 ke3 yi3 hu1 lve4 bu4 ji4 。
+214,当考虑整个输入时，从缩短的输入生成摘要的成本也比普通模型低得多。,dang1 kao3 lv4 zheng3 ge4 shu1 ru4 shi2 ， cong2 suo1 duan3 de shu1 ru4 sheng1 cheng2 zhai1 yao4 de cheng2 ben3 ye3 bi3 pu3 tong1 mo2 xing2 di1 de2 duo1 。
+215,但这里有一个问题。,dan4 zhe4 li3 you3 yi2 ge4 wen4 ti2 。
+216,如何选择重要的令牌并将梯度反向传播到该选择？,ru2 he2 xuan3 ze2 zhong4 yao4 de ling4 pai2 bing4 jiang1 ti1 du4 fan3 xiang4 chuan2 bo1 dao4 gai1 xuan3 ze2 ？
+217,我们解决的根本问题是提出可训练的选择机制。,wo3 men jie3 jue2 de gen1 ben3 wen4 ti2 shi4 ti2 chu1 ke3 xun4 lian4 de xuan3 ze2 ji1 zhi4 。
+218,一种可以允许在训练期间反向传播梯度的方法，以便网络能够学习选择最重要的令牌。,yi1 zhong3 ke3 yi3 yun3 xu3 zai4 xun4 lian4 qi1 jian1 fan3 xiang4 chuan2 bo1 ti1 du4 de fang1 fa3 ， yi3 bian4 wang3 luo4 neng2 gou4 xue2 xi2 xuan3 ze2 zui4 zhong4 yao4 de ling4 pai2 。
+219,更确切地说，,geng4 que4 qie4 di4 shuo1 ，
+220,给定从简单线性层获得的一些嵌入下划线，任务是返回得分最高的嵌入。首先，对序列进行排列，并准备成对，以便将得分较高的向量与得分较低的向量一起使用。,gei3 ding4 cong2 jian3 dan1 xian4 xing4 ceng2 huo4 de2 de yi1 xie1 qian4 ru4 xia4 hua4 xian4 ， ren4 wu4 shi4 fan3 hui2 de2 fen1 zui4 gao1 de qian4 ru4 。 shou3 xian1 ， dui4 xu4 lie4 jin4 xing2 pai2 lie4 ， bing4 zhun3 bei4 cheng2 dui4 ， yi3 bian4 jiang1 de2 fen1 jiao4 gao1 de xiang4 liang4 yu3 de2 fen1 jiao4 di1 de xiang4 liang4 yi4 qi3 shi3 yong4 。
+221,接下来，使用分数上的提升softmax计算权重。,jie1 xia4 lai2 ， shi3 yong4 fen1 shu4 shang4 de ti2 sheng1 softmax ji4 suan4 quan2 zhong4 。
+222,在每一轮锦标赛之后，新的向量和分数被组成为这些对与所获得的权重的线性组合。,zai4 mei3 yi1 lun2 jin3 biao1 sai4 zhi1 hou4 ， xin1 de xiang4 liang4 he2 fen1 shu4 bei4 zu3 cheng2 wei4 zhe4 xie1 dui4 yu3 suo3 huo4 de2 de quan2 zhong4 de xian4 xing4 zu3 he2 。
+223,因此，简而言之，我们通过对它们的分数执行softmax来线性地组合它们。,yin1 ci3 ， jian3 er2 yan2 zhi1 ， wo3 men tong1 guo4 dui4 ta1 men de fen1 shu4 zhi2 xing2 softmax lai2 xian4 xing4 di4 zu3 he2 ta1 men 。
+224,并且当组合两个令牌时，可以产生一些噪声。,bing4 qie3 dang1 zu3 he2 liang3 ge4 ling4 pai2 shi2 ， ke3 yi3 chan3 sheng1 yi1 xie1 zao4 sheng1 。
+225,但它也允许梯度传播到所有输入嵌入。,dan4 ta1 ye3 yun3 xu3 ti1 du4 chuan2 bo1 dao4 suo3 you3 shu1 ru4 qian4 ru4 。
+226,简而言之，我们提出的可训练的top k是基于在每个步骤中执行软选择这样的锦标赛。,jian3 er2 yan2 zhi1 ， wo3 men ti2 chu1 de ke3 xun4 lian4 de top   k shi4 ji1 yu2 zai4 mei3 ge4 bu4 zhou4 zhong1 zhi2 xing2 ruan3 xuan3 ze2 zhe4 yang4 de jin3 biao1 sai4 。
+227,而从另一个角度来看，表示池化是在编码器层之后。,er2 cong2 ling4 yi2 ge4 jiao3 du4 lai2 kan4 ， biao3 shi4 chi2 hua4 shi4 zai4 bian1 ma3 qi4 ceng2 zhi1 hou4 。
+228,首先，对每个表示进行评分，然后只有得分最高的那些表示才会被传递到下一层。,shou3 xian1 ， dui4 mei3 ge4 biao3 shi4 jin4 xing2 ping2 fen1 ， ran2 hou4 zhi3 you3 de2 fen1 zui4 gao1 de na4 xie1 biao3 shi4 cai2 hui4 bei4 chuan2 di4 dao4 xia4 yi1 ceng2 。
+229,编码可以像标准转换器架构一样在全长输入上执行。,bian1 ma3 ke3 yi3 xiang4 biao1 zhun3 zhuan3 huan4 qi4 jia4 gou4 yi1 yang4 zai4 quan2 zhang3 shu1 ru4 shang4 zhi2 xing2 。
+230,然而，它还可以在固定长度的块中处理固定长度的文本，并在全局范围内选择最佳的表示。,ran2 er2 ， ta1 hai2 ke3 yi3 zai4 gu4 ding4 chang2 du4 de kuai4 zhong1 chu3 li3 gu4 ding4 chang2 du4 de wen2 ben3 ， bing4 zai4 quan2 ju2 fan4 wei2 nei4 xuan3 ze2 zui4 jia1 de biao3 shi4 。
+231,下面是一个在编码器之后引入的表示池的例子。,xia4 mian4 shi4 yi2 ge4 zai4 bian1 ma3 qi4 zhi1 hou4 yin3 ru4 de biao3 shi4 chi2 de li4 zi 。
+232,这直接影响了交叉注意力的原因，它不取决于输入长度N，而是常数K，代表池化长度。,zhe4 zhi2 jie1 ying3 xiang3 le jiao1 cha1 zhu4 yi4 li4 de yuan2 yin1 ， ta1 bu4 qu3 jue2 yu2 shu1 ru4 chang2 du4 N ， er2 shi4 chang2 shu4 K ， dai4 biao3 chi2 hua4 chang2 du4 。
+233,这个常数通知我们有多少个表示被选择并传递给解码器。,zhe4 ge chang2 shu4 tong1 zhi1 wo3 men you3 duo1 shao3 ge4 biao3 shi4 bei4 xuan3 ze2 bing4 chuan2 di4 gei3 jie3 ma3 qi4 。
+234,从较短的文本生成摘要比之前的解决方案要便宜得多。,cong2 jiao4 duan3 de wen2 ben3 sheng1 cheng2 zhai1 yao4 bi3 zhi1 qian2 de jie3 jue2 fang1 an4 yao4 pian2 yi de2 duo1 。
+235,由于序列长度可以缩短大的因子。,you2 yu2 xu4 lie4 chang2 du4 ke3 yi3 suo1 duan3 da4 de yin1 zi 。
+236,例如，我们在实验中成功地使用了比n值小16倍甚至64倍的k值。,li4 ru2 ， wo3 men zai4 shi2 yan4 zhong1 cheng2 gong1 di4 shi3 yong4 le bi3 n zhi2 xiao3 16 bei4 shen4 zhi4 64 bei4 de k zhi2 。
+237,请注意，分块编码和自我注意力的有益影响是持续的。,qing3 zhu4 yi4 ， fen1 kuai4 bian1 ma3 he2 zi4 wo3 zhu4 yi4 li4 de you3 yi4 ying3 xiang3 shi4 chi2 xu4 de 。
+238,请记住，注意力的计算成本取决于输入长度的平方。,qing3 ji4 zhu4 ， zhu4 yi4 li4 de ji4 suan4 cheng2 ben3 qu3 jue2 yu2 shu1 ru4 chang2 du4 de ping2 fang1 。
+239,在编码过程中尽早减少输入可以显著降低成本。,zai4 bian1 ma3 guo4 cheng2 zhong1 jin3 zao3 jian3 shao3 shu1 ru4 ke3 yi3 xian3 zhu4 jiang4 di1 cheng2 ben3 。
+240,对于金字塔模型，我们缩小了每个选定层输出上表示的大小，导致随着编码的进行，计算成本呈指数级降低。,dui4 yu2 jin1 zi4 ta3 mo2 xing2 ， wo3 men suo1 xiao3 le mei3 ge4 xuan3 ding4 ceng2 shu1 chu1 shang4 biao3 shi4 de da4 xiao3 ， dao3 zhi4 sui2 zhe bian1 ma3 de jin4 xing2 ， ji4 suan4 cheng2 ben3 cheng2 zhi3 shu4 ji2 jiang4 di1 。
+241,正如大家所看到的，这里完整的编码器的总计算成本不到全尺寸第一层成本的两倍。,zheng4 ru2 da4 jia1 suo3 kan4 dao4 de ， zhe4 li3 wan2 zheng3 de bian1 ma3 qi4 de zong3 ji4 suan4 cheng2 ben3 bu2 dao4 quan2 chi3 cun4 di4 yi1 ceng2 cheng2 ben3 de liang3 bei4 。
+242,当较早引入池化时，所有紫色方块的总和都受限于一个常数，而不取决于层l的数量。,dang1 jiao4 zao3 yin3 ru4 chi2 hua4 shi2 ， suo3 you3 zi3 se4 fang1 kuai4 de zong3 he2 dou1 shou4 xian4 yu2 yi2 ge4 chang2 shu4 ， er2 bu4 qu3 jue2 yu2 ceng2 l de shu4 liang4 。
+243,而是取决于常数c，常数c可能受到网络内池化层的放置的影响。,er2 shi4 qu3 jue2 yu2 chang2 shu4 c ， chang2 shu4 c ke3 neng2 shou4 dao4 wang3 luo4 nei4 chi2 hua4 ceng2 de fang4 zhi4 de ying3 xiang3 。
+244,我们的改进以8000个令牌长的输入为基准。,wo3 men de gai3 jin4 yi3 8000 ge4 ling4 pai2 zhang3 de shu1 ru4 wei4 ji1 zhun3 。
+245,该图显示，当使用池化时，网络深度的最佳可扩展性得到了实现。,gai1 tu2 xian3 shi4 ， dang1 shi3 yong4 chi2 hua4 shi2 ， wang3 luo4 shen1 du4 de zui4 jia1 ke3 kuo4 zhan3 xing4 de2 dao4 le shi2 xian4 。
+246,这里我们可以注意到，在如此长的输入上，训练24层的金字塔可能比训练两层的普通转换器更便宜。,zhe4 li3 wo3 men ke3 yi3 zhu4 yi4 dao4 ， zai4 ru2 ci3 zhang3 de shu1 ru4 shang4 ， xun4 lian4 24 ceng2 de jin1 zi4 ta3 ke3 neng2 bi3 xun4 lian4 liang3 ceng2 de pu3 tong1 zhuan3 huan4 qi4 geng4 pian2 yi 。
+247,更不用说，对于这么长的输入，普通转换器是多么容易耗尽内存。,geng4 bu2 yong4 shuo1 ， dui4 yu2 zhe4 me zhang3 de shu1 ru4 ， pu3 tong1 zhuan3 huan4 qi4 shi4 duo1 me rong2 yi4 hao4 jin4 nei4 cun2 。
+248,我们的趋势金字塔与其他基线的qual质量qual定性比较是在长文档总结任务上执行的，或者给定来自arXiv或PubMed的文章主体，而任务是生成其摘要。,wo3 men de qu1 shi4 jin1 zi4 ta3 yu3 qi2 ta1 ji1 xian4 de qual zhi4 liang4 qual ding4 xing4 bi3 jiao4 shi4 zai4 zhang3 wen2 dang4 zong3 jie2 ren4 wu4 shang4 zhi2 xing2 de ， huo4 zhe3 gei3 ding4 lai2 zi4 arXiv huo4 PubMed de wen2 zhang1 zhu3 ti3 ， er2 ren4 wu4 shi4 sheng1 cheng2 qi2 zhai1 yao4 。
+249,因此，人们可以看到分块（我们的基线）的表现与最近最先进模型的水平相当，而金字塔则保留或提高这一竞争基线的表现。,yin1 ci3 ， ren2 men ke3 yi3 kan4 dao4 fen1 kuai4 （ wo3 men de ji1 xian4 ） de biao3 xian4 yu3 zui4 jin4 zui4 xian1 jin4 mo2 xing2 de shui3 ping2 xiang1 dang1 ， er2 jin1 zi4 ta3 ze2 bao3 liu2 huo4 ti2 gao1 zhe4 yi1 jing4 zheng1 ji1 xian4 de biao3 xian4 。
+250,与此同时，与分块基线相比，我们的模型训练速度提高了80%，推理速度提高了450%以上。,yu3 ci3 tong2 shi2 ， yu3 fen1 kuai4 ji1 xian4 xiang1 bi3 ， wo3 men de mo2 xing2 xun4 lian4 su4 du4 ti2 gao1 le 80% ， tui1 li3 su4 du4 ti2 gao1 le 450% yi3 shang4 。
+251,这两个模型的参数计数要低得多，并且都是根据所选的任务从头开始训练的。,zhe4 liang3 ge4 mo2 xing2 de can1 shu4 ji4 shu4 yao4 di1 de2 duo1 ， bing4 qie3 dou1 shi4 gen1 ju4 suo3 xuan3 de ren4 wu4 cong2 tou2 kai1 shi3 xun4 lian4 de 。
+252,之前实现类似表现的方法必须使用更多的参数，并利用预训练基础模型和额外的语言预训练目标来实现类似的表现。,zhi1 qian2 shi2 xian4 lei4 si4 biao3 xian4 de fang1 fa3 bi4 xu1 shi3 yong4 geng4 duo1 de can1 shu4 ， bing4 li4 yong4 yu4 xun4 lian4 ji1 chu3 mo2 xing2 he2 e2 wai4 de yu3 yan2 yu4 xun4 lian4 mu4 biao1 lai2 shi2 xian4 lei4 si4 de biao3 xian4 。
+253,我们邀请大家阅读我们的完整论文并使用我们的GitHub代码。,wo3 men yao1 qing3 da4 jia1 yue4 du2 wo3 men de wan2 zheng3 lun4 wen2 bing4 shi3 yong4 wo3 men de GitHub dai4 ma3 。
+254,感谢大家的观看。,gan3 xie4 da4 jia1 de guan1 kan4 。
+255,大家好，我是来自哈佛大学的Jiawei Zhou。,da4 jia1 hao3 ， wo3 shi4 lai2 zi4 ha1 fu2 da4 xue2 de Jiawei   Zhou 。
+256,我很高兴向大家介绍我们在在线语义解析用于减少面向任务的对话中的延迟方面的工作。,wo3 hen3 gao1 xing4 xiang4 da4 jia1 jie4 shao4 wo3 men zai4 zai4 xian4 yu3 yi4 jie3 xi1 yong4 yu2 jian3 shao3 mian4 xiang4 ren4 wu4 de dui4 hua4 zhong1 de yan2 chi2 fang1 mian4 de gong1 zuo4 。
+257,这项工作是与来自微软语义机器公司的Jason、Michael、Anthony和Sam共同完成的。,zhe4 xiang4 gong1 zuo4 shi4 yu3 lai2 zi4 wei1 ruan3 yu3 yi4 ji1 qi4 gong1 si1 de Jason 、 Michael 、 Anthony he2 Sam gong4 tong2 wan2 cheng2 de 。
+258,在面向任务的对话中，用户通常在说话时与处理来自用户话语请求的系统进行交互。,zai4 mian4 xiang4 ren4 wu4 de dui4 hua4 zhong1 ， yong4 hu4 tong1 chang2 zai4 shuo1 hua4 shi2 yu3 chu3 li3 lai2 zi4 yong4 hu4 hua4 yu3 qing3 qiu2 de xi4 tong3 jin4 xing2 jiao1 hu4 。
+259,从用户话语结束到系统响应，通常存在明显的延迟。,cong2 yong4 hu4 hua4 yu3 jie2 shu4 dao4 xi4 tong3 xiang3 ying4 ， tong1 chang2 cun2 zai4 ming2 xian3 de yan2 chi2 。
+260,在表面之下，用户话语被翻译成一个可执行程序。,zai4 biao3 mian4 zhi1 xia4 ， yong4 hu4 hua4 yu3 bei4 fan1 yi4 cheng2 yi2 ge4 ke3 zhi2 xing2 cheng2 xu4 。
+261,然后执行该程序，以便系统能够正确响应。,ran2 hou4 zhi2 xing2 gai1 cheng2 xu4 ， yi3 bian4 xi4 tong3 neng2 gou4 zheng4 que4 xiang3 ying4 。
+262,因为该程序被表示为概述计算的语义图形，其中节点表示一个函数调用，而其子节点是参数。,yin1 wei4 gai1 cheng2 xu4 bei4 biao3 shi4 wei4 gai4 shu4 ji4 suan4 de yu3 yi4 tu2 xing2 ， qi2 zhong1 jie2 dian3 biao3 shi4 yi2 ge4 han2 shu4 diao4 yong4 ， er2 qi2 zi jie2 dian3 shi4 can1 shu4 。
+263,大的节点标记瞬时操作，但其他节点执行起来很慢。,da4 de jie2 dian3 biao1 ji4 shun4 shi2 cao1 zuo4 ， dan4 qi2 ta1 jie2 dian3 zhi2 xing2 qi3 lai2 hen3 man4 。
+264,在我们这里展示的简单例子中，这些程序通常可以是比树结构更复杂的图形。,zai4 wo3 men zhe4 li3 zhan3 shi4 de jian3 dan1 li4 zi zhong1 ， zhe4 xie1 cheng2 xu4 tong1 chang2 ke3 yi3 shi4 bi3 shu4 jie2 gou4 geng4 fu4 za2 de tu2 xing2 。
+265,在这次演讲中，我们提出了这样一个问题：我们是否可以在用户完成话语之前就开始生成程序并执行它，以便系统能够实现更快的响应？,zai4 zhe4 ci4 yan3 jiang3 zhong1 ， wo3 men ti2 chu1 le zhe4 yang4 yi2 ge4 wen4 ti2 ： wo3 men shi4 fou3 ke3 yi3 zai4 yong4 hu4 wan2 cheng2 hua4 yu3 zhi1 qian2 jiu4 kai1 shi3 sheng1 cheng2 cheng2 xu4 bing4 zhi2 xing2 ta1 ， yi3 bian4 xi4 tong3 neng2 gou4 shi2 xian4 geng4 kuai4 de xiang3 ying4 ？
+266,这就是在线预测和决策问题。,zhe4 jiu4 shi4 zai4 xian4 yu4 ce4 he2 jue2 ce4 wen4 ti2 。
+267,在这个领域还有许多其他例子。,zai4 zhe4 ge ling3 yu4 hai2 you3 xu3 duo1 qi2 ta1 li4 zi 。
+268,例如，同步翻译，其中现场翻译人员实时将一种语言翻译成另一种语言，智能文本自动补全功能用于猜测用户意图；再比如优步拼车，根据预测的需求将司机送到可能需要的地方。,li4 ru2 ， tong2 bu4 fan1 yi4 ， qi2 zhong1 xian4 chang3 fan1 yi4 ren2 yuan2 shi2 shi2 jiang1 yi1 zhong3 yu3 yan2 fan1 yi4 cheng2 ling4 yi1 zhong3 yu3 yan2 ， zhi4 neng2 wen2 ben3 zi4 dong4 bu3 quan2 gong1 neng2 yong4 yu2 cai1 ce4 yong4 hu4 yi4 tu2 ； zai4 bi3 ru2 you1 bu4 pin1 che1 ， gen1 ju4 yu4 ce4 de xu1 qiu2 jiang1 si1 ji1 song4 dao4 ke3 neng2 xu1 yao4 de di4 fang1 。
+269,所有这些场景都有一个共同点。,suo3 you3 zhe4 xie1 chang3 jing3 dou1 you3 yi2 ge4 gong4 tong2 dian3 。
+270,也就是说，在看到所有输入之前做出决策是有益的。,ye3 jiu4 shi4 shuo1 ， zai4 kan4 dao4 suo3 you3 shu1 ru4 zhi1 qian2 zuo4 chu1 jue2 ce4 shi4 you3 yi4 de 。
+271,在我们的案例中，我们将处理在线语义解析，这可能具有挑战性，因为我们必须猜测用户可能会说什么。,zai4 wo3 men de an4 li4 zhong1 ， wo3 men jiang1 chu3 li3 zai4 xian4 yu3 yi4 jie3 xi1 ， zhe4 ke3 neng2 ju4 you3 tiao3 zhan4 xing4 ， yin1 wei4 wo3 men bi4 xu1 cai1 ce4 yong4 hu4 ke3 neng2 hui4 shuo1 shen2 me 。
+272,而且它也没有得到充分的探索，没有正式的评估指标。,er2 qie3 ta1 ye3 mei2 you3 de2 dao4 chong1 fen4 de tan4 suo3 ， mei2 you3 zheng4 shi4 de ping2 gu1 zhi3 biao1 。
+273,首先，让我们来看看一个普通的系统是如何工作的。,shou3 xian1 ， rang4 wo3 men lai2 kan4 kan4 yi2 ge4 pu3 tong1 de xi4 tong3 shi4 ru2 he2 gong1 zuo4 de 。
+274,它只在用户话语结束时通过解析对程序进行离线操作。,ta1 zhi3 zai4 yong4 hu4 hua4 yu3 jie2 shu4 shi2 tong1 guo4 jie3 xi1 dui4 cheng2 xu4 jin4 xing2 li2 xian4 cao1 zuo4 。
+275,在这里，字符图形是在看到所有信息之后预测的。,zai4 zhe4 li3 ， zi4 fu2 tu2 xing2 shi4 zai4 kan4 dao4 suo3 you3 xin4 xi1 zhi1 hou4 yu4 ce4 de 。
+276,相反，我们提出了一个在线系统，可以对每个话语前缀进行比较。,xiang1 fan3 ， wo3 men ti2 chu1 le yi2 ge4 zai4 xian4 xi4 tong3 ， ke3 yi3 dui4 mei3 ge4 hua4 yu3 qian2 zhui4 jin4 xing2 bi3 jiao4 。
+277,例如，每当我们看到一个新的令牌，我们就会预测一个新的图形。,li4 ru2 ， mei3 dang1 wo3 men kan4 dao4 yi2 ge4 xin1 de ling4 pai2 ， wo3 men jiu4 hui4 yu4 ce4 yi2 ge4 xin1 de tu2 xing2 。
+278,请注意，可能存在错误。,qing3 zhu4 yi4 ， ke3 neng2 cun2 zai4 cuo4 wu4 。
+279,在与Barack Obama的泳池派对上，我们得到了一张关于人物和事件主题正确节点的图表，但猜错了时间信息。,zai4 yu3 Barack   Obama de yong3 chi2 pai4 dui4 shang4 ， wo3 men de2 dao4 le yi1 zhang1 guan1 yu2 ren2 wu4 he2 shi4 jian4 zhu3 ti2 zheng4 que4 jie2 dian3 de tu2 biao3 ， dan4 cai1 cuo4 le shi2 jian1 xin4 xi1 。
+280,这个过程一直持续到我们接收到完整的用户话语。,zhe4 ge guo4 cheng2 yi4 zhi2 chi2 xu4 dao4 wo3 men jie1 shou1 dao4 wan2 zheng3 de yong4 hu4 hua4 yu3 。
+281,这将如何影响离线系统中的执行时间线？,zhe4 jiang1 ru2 he2 ying3 xiang3 li2 xian4 xi4 tong3 zhong1 de zhi2 xing2 shi2 jian1 xian4 ？
+282,我们将在最后得到程序图形，以便系统可以在这一点上开始执行。,wo3 men jiang1 zai4 zui4 hou4 de2 dao4 cheng2 xu4 tu2 xing2 ， yi3 bian4 xi4 tong3 ke3 yi3 zai4 zhe4 yi4 dian3 shang4 kai1 shi3 zhi2 xing2 。
+283,请记住，大的节点是快速操作，因此我们只考虑彩色慢速函数的执行时间线。,qing3 ji4 zhu4 ， da4 de jie2 dian3 shi4 kuai4 su4 cao1 zuo4 ， yin1 ci3 wo3 men zhi3 kao3 lv4 cai3 se4 man4 su4 han2 shu4 de zhi2 xing2 shi2 jian1 xian4 。
+284,首先，这两个“查找人员”函数可以并行执行，由于它们与其他功能没有依赖关系，因此在粉色框中以白色突出显示。,shou3 xian1 ， zhe4 liang3 ge4 “ cha2 zhao3 ren2 yuan2 ” han2 shu4 ke3 yi3 bing4 xing2 zhi2 xing2 ， you2 yu2 ta1 men yu3 qi2 ta1 gong1 neng2 mei2 you3 yi1 lai4 guan1 xi4 ， yin1 ci3 zai4 fen3 se4 kuang1 zhong1 yi3 bai2 se4 tu1 chu1 xian3 shi4 。
+285,接下来，在获得下层节点的结果后，节点创建事件可以得到执行，然后顶层函数产生，从而完成整个程序。,jie1 xia4 lai2 ， zai4 huo4 de2 xia4 ceng2 jie2 dian3 de jie2 guo3 hou4 ， jie2 dian3 chuang4 jian4 shi4 jian4 ke3 yi3 de2 dao4 zhi2 xing2 ， ran2 hou4 ding3 ceng2 han2 shu4 chan3 sheng1 ， cong2 er2 wan2 cheng2 zheng3 ge4 cheng2 xu4 。
+286,执行过程是严格的，仅限于程序依赖关系结构，其中一些操作无法并行化，从而导致明显的延迟。,zhi2 xing2 guo4 cheng2 shi4 yan2 ge2 de ， jin3 xian4 yu2 cheng2 xu4 yi1 lai4 guan1 xi4 jie2 gou4 ， qi2 zhong1 yi1 xie1 cao1 zuo4 wu2 fa3 bing4 xing2 hua4 ， cong2 er2 dao3 zhi4 ming2 xian3 de yan2 chi2 。
+287,在我们的在线系统中，我们可以随时预测，因此程序可以更早地开始执行。,zai4 wo3 men de zai4 xian4 xi4 tong3 zhong1 ， wo3 men ke3 yi3 sui2 shi2 yu4 ce4 ， yin1 ci3 cheng2 xu4 ke3 yi3 geng4 zao3 di4 kai1 shi3 zhi2 xing2 。
+288,在这里，在Obama后面的前缀处，我们自信地预测“查找人员”函数应该在程序中，但其余部分可能包含错误，因为它们显示为灰色。,zai4 zhe4 li3 ， zai4 Obama hou4 mian4 de qian2 zhui4 chu4 ， wo3 men zi4 xin4 di4 yu4 ce4 “ cha2 zhao3 ren2 yuan2 ” han2 shu4 ying1 gai1 zai4 cheng2 xu4 zhong1 ， dan4 qi2 yu2 bu4 fen4 ke3 neng2 bao1 han2 cuo4 wu4 ， yin1 wei4 ta1 men xian3 shi4 wei4 hui1 se4 。
+289,节点的执行可以作为一个步骤立即开始。,jie2 dian3 de zhi2 xing2 ke3 yi3 zuo4 wei2 yi2 ge4 bu4 zhou4 li4 ji2 kai1 shi3 。
+290,然后，使用更多的令牌，我们预测一个全新的图形，但其中一部分已经被执行。,ran2 hou4 ， shi3 yong4 geng4 duo1 de ling4 pai2 ， wo3 men yu4 ce4 yi2 ge4 quan2 xin1 de tu2 xing2 ， dan4 qi2 zhong1 yi1 bu4 fen4 yi3 jing1 bei4 zhi2 xing2 。
+291,因此，我们只需要考虑我们也有信心的其余节点。,yin1 ci3 ， wo3 men zhi3 xu1 yao4 kao3 lv4 wo3 men ye3 you3 xin4 xin1 de qi2 yu2 jie2 dian3 。
+292,在这里，可以并行执行另一个“查找人员”函数。,zai4 zhe4 li3 ， ke3 yi3 bing4 xing2 zhi2 xing2 ling4 yi2 ge4 “ cha2 zhao3 ren2 yuan2 ” han2 shu4 。
+293,同样，我们可能会做出错误的预测。,tong2 yang4 ， wo3 men ke3 neng2 hui4 zuo4 chu1 cuo4 wu4 de yu4 ce4 。
+294,有了更多的文本，我们就有更多的能力来纠正错误。,you3 le geng4 duo1 de wen2 ben3 ， wo3 men jiu4 you3 geng4 duo1 de neng2 li4 lai2 jiu1 zheng4 cuo4 wu4 。
+295,比如这里的事件时间，对上午的预测也是正确的。,bi3 ru2 zhe4 li3 de shi4 jian4 shi2 jian1 ， dui4 shang4 wu3 de yu4 ce4 ye3 shi4 zheng4 que4 de 。
+296,然后，我们可以按照程序依赖关系结构开始执行其余部分。,ran2 hou4 ， wo3 men ke3 yi3 an4 zhao4 cheng2 xu4 yi1 lai4 guan1 xi4 jie2 gou4 kai1 shi3 zhi2 xing2 qi2 yu2 bu4 fen4 。
+297,通过将执行时间线与话语时间线重叠，我们节省了大量时间。,tong1 guo4 jiang1 zhi2 xing2 shi2 jian1 xian4 yu3 hua4 yu3 shi2 jian1 xian4 chong2 die2 ， wo3 men jie2 sheng3 le da4 liang4 shi2 jian1 。
+298,于是我们提出了在线语义解析的任务。,yu2 shi4 wo3 men ti2 chu1 le zai4 xian4 yu3 yi4 jie3 xi1 de ren4 wu4 。
+299,一个基本假设是，执行时间主导模型预测时间。,yi2 ge4 ji1 ben3 jia3 she4 shi4 ， zhi2 xing2 shi2 jian1 zhu3 dao3 mo2 xing2 yu4 ce4 shi2 jian1 。
+300,因此，我们只能通过提前预测来争取时间。,yin1 ci3 ， wo3 men zhi3 neng2 tong1 guo4 ti2 qian2 yu4 ce4 lai2 zheng1 qu3 shi2 jian1 。
+301,另一个假设是，由于预测和执行是在后台进行的，所以对用户来说是不可见的。,ling4 yi2 ge4 jia3 she4 shi4 ， you2 yu2 yu4 ce4 he2 zhi2 xing2 shi4 zai4 hou4 tai2 jin4 xing2 de ， suo3 yi3 dui4 yong4 hu4 lai2 shuo1 shi4 bu4 ke3 jian4 de 。
+302,没有必要保持一致的解析历史记录。,mei2 you3 bi4 yao4 bao3 chi2 yi2 zhi4 de jie3 xi1 li4 shi3 ji4 lu4 。
+303,因此，我们在每个令牌之后从头开始解析。,yin1 ci3 ， wo3 men zai4 mei3 ge4 ling4 pai2 zhi1 hou4 cong2 tou2 kai1 shi3 jie3 xi1 。
+304,具体而言，我们提出一个两步骤方法。,ju4 ti3 er2 yan2 ， wo3 men ti2 chu1 yi2 ge4 liang3 bu4 zhou4 fang1 fa3 。
+305,一个提议的步骤，用于预测具有完整结构的图形，以及一个选择步骤，用于选择此时值得执行的节点。,yi2 ge4 ti2 yi4 de bu4 zhou4 ， yong4 yu2 yu4 ce4 ju4 you3 wan2 zheng3 jie2 gou4 de tu2 xing2 ， yi3 ji2 yi2 ge4 xuan3 ze2 bu4 zhou4 ， yong4 yu2 xuan3 ze2 ci3 shi2 zhi2 de zhi2 xing2 de jie2 dian3 。
+306,我们提出的方法有两种变体。,wo3 men ti2 chu1 de fang1 fa3 you3 liang3 zhong3 bian4 ti3 。
+307,第一种方法将语言模型的完成与完整的话语到图形的解析相结合。,di4 yi1 zhong3 fang1 fa3 jiang1 yu3 yan2 mo2 xing2 de wan2 cheng2 yu3 wan2 zheng3 de hua4 yu3 dao4 tu2 xing2 de jie3 xi1 xiang1 jie2 he2 。
+308,具体来说，Obama之后的前缀首先是通过一个微调过的BART语言模型完成的，然后转换为具有完全离线解析器的程序。,ju4 ti3 lai2 shuo1 ， Obama zhi1 hou4 de qian2 zhui4 shou3 xian1 shi4 tong1 guo4 yi2 ge4 wei1 diao4 guo4 de BART yu3 yan2 mo2 xing2 wan2 cheng2 de ， ran2 hou4 zhuan3 huan4 wei4 ju4 you3 wan2 quan2 li2 xian4 jie3 xi1 qi4 de cheng2 xu4 。
+309,第二种方法直接从用户话语前缀预测程序。,di4 er4 zhong3 fang1 fa3 zhi2 jie1 cong2 yong4 hu4 hua4 yu3 qian2 zhui4 yu4 ce4 cheng2 xu4 。
+310,这是通过训练单个在线解析器将每个前缀转换为目标图形来实现的。,zhe4 shi4 tong1 guo4 xun4 lian4 dan1 ge4 zai4 xian4 jie3 xi1 qi4 jiang1 mei3 ge4 qian2 zhui4 zhuan3 huan4 wei4 mu4 biao1 tu2 xing2 lai2 shi2 xian4 de 。
+311,这有助于模型学习正确的预期。,zhe4 you3 zhu4 yu2 mo2 xing2 xue2 xi2 zheng4 que4 de yu4 qi1 。
+312,更详细地说，我们如何生成这些图形？,geng4 xiang2 xi4 di4 shuo1 ， wo3 men ru2 he2 sheng1 cheng2 zhe4 xie1 tu2 xing2 ？
+313,我们通过生成图形的序列版本来表述问题。,wo3 men tong1 guo4 sheng1 cheng2 tu2 xing2 de xu4 lie4 ban3 ben3 lai2 biao3 shu4 wen4 ti2 。
+314,每个节点或边都由一个动作表示。,mei3 ge4 jie2 dian3 huo4 bian1 dou1 you2 yi2 ge4 dong4 zuo4 biao3 shi4 。
+315,在这里，我们从第一个节点开始。,zai4 zhe4 li3 ， wo3 men cong2 di4 yi2 ge4 jie2 dian3 kai1 shi3 。
+316,下面的数字记录了动作历史记录中的绝对索引。,xia4 mian4 de shu4 zi4 ji4 lu4 le dong4 zuo4 li4 shi3 ji4 lu4 zhong1 de jue2 dui4 suo3 yin3 。
+317,然后，我们得到了第二个节点。,ran2 hou4 ， wo3 men de2 dao4 le di4 er4 ge4 jie2 dian3 。
+318,接下来，是它们之间的边。,jie1 xia4 lai2 ， shi4 ta1 men zhi1 jian1 de bian1 。
+319,它包含指向前一个节点索引和边标签的指针。,ta1 bao1 han2 zhi3 xiang4 qian2 yi2 ge4 jie2 dian3 suo3 yin3 he2 bian1 biao1 qian1 de zhi3 zhen1 。
+320,这里的0表示将最近的节点与第0个动作和下一个节点的下一个边生成的节点连接起来。,zhe4 li3 de 0 biao3 shi4 jiang1 zui4 jin4 de jie2 dian3 yu3 di4 0 ge4 dong4 zuo4 he2 xia4 yi2 ge4 jie2 dian3 de xia4 yi2 ge4 bian1 sheng1 cheng2 de jie2 dian3 lian2 jie1 qi3 lai2 。
+321,这个过程一直持续到生成完整的图形为止。,zhe4 ge guo4 cheng2 yi4 zhi2 chi2 xu4 dao4 sheng1 cheng2 wan2 zheng3 de tu2 xing2 wei2 zhi3 。
+322,底层模型基于转换器，具有类似于基于解析器的之前转换的自指向机制。,di3 ceng2 mo2 xing2 ji1 yu2 zhuan3 huan4 qi4 ， ju4 you3 lei4 si4 yu2 ji1 yu2 jie3 xi1 qi4 de zhi1 qian2 zhuan3 huan4 de zi4 zhi3 xiang4 ji1 zhi4 。
+323,在生成完整的图形之后，我们获得了与图形不同部分相对应的动作水平概率。,zai4 sheng1 cheng2 wan2 zheng3 de tu2 xing2 zhi1 hou4 ， wo3 men huo4 de2 le yu3 tu2 xing2 bu4 tong2 bu4 fen4 xiang1 dui4 ying1 de dong4 zuo4 shui3 ping2 gai4 lv4 。
+324,我们根据要执行的阈值启发式选择置信度子图。,wo3 men gen1 ju4 yao4 zhi2 xing2 de yu4 zhi2 qi3 fa1 shi4 xuan3 ze2 zhi4 xin4 du4 zi tu2 。
+325,稍后，我们将改变阈值，以在延迟减少和执行成本之间实现不同的权衡。,shao1 hou4 ， wo3 men jiang1 gai3 bian4 yu4 zhi2 ， yi3 zai4 yan2 chi2 jian3 shao3 he2 zhi2 xing2 cheng2 ben3 zhi1 jian1 shi2 xian4 bu4 tong2 de quan2 heng2 。
+326,对于在线方法的正式评估，我们提出最终延迟减少或FLR指标。,dui4 yu2 zai4 xian4 fang1 fa3 de zheng4 shi4 ping2 gu1 ， wo3 men ti2 chu1 zui4 zhong1 yan2 chi2 jian3 shao3 huo4 FLR zhi3 biao1 。
+327,以下是离线系统如何完成执行时间线的概述。,yi3 xia4 shi4 li2 xian4 xi4 tong3 ru2 he2 wan2 cheng2 zhi2 xing2 shi2 jian1 xian4 de gai4 shu4 。
+328,在在线系统中，执行与话语时间线重叠，因此会提前结束。,zai4 zai4 xian4 xi4 tong3 zhong1 ， zhi2 xing2 yu3 hua4 yu3 shi2 jian1 xian4 chong2 die2 ， yin1 ci3 hui4 ti2 qian2 jie2 shu4 。
+329,FLR被定义为与离线系统相比的减少时间，以执行结束为标志。,FLR bei4 ding4 yi4 wei4 yu3 li2 xian4 xi4 tong3 xiang1 bi3 de jian3 shao3 shi2 jian1 ， yi3 zhi2 xing2 jie2 shu4 wei4 biao1 zhi4 。
+330,我们在两个大的会话式语义解析数据集上进行了实验，即SMCalFlow和TreeDST。,wo3 men zai4 liang3 ge4 da4 de hui4 hua4 shi4 yu3 yi4 jie3 xi1 shu4 ju4 ji2 shang4 jin4 xing2 le shi2 yan4 ， ji2 SMCalFlow he2 TreeDST 。
+331,当离线操作时，我们基于图形的解析器在两个数据集上的解析都达到了最先进的性能。,dang1 li2 xian4 cao1 zuo4 shi2 ， wo3 men ji1 yu2 tu2 xing2 de jie3 xi1 qi4 zai4 liang3 ge4 shu4 ju4 ji2 shang4 de jie3 xi1 dou1 da2 dao4 le zui4 xian1 jin4 de xing4 neng2 。
+332,与节点完成的简单基线相比，LM完成模型也达到了非平凡的BLEU增益。,yu3 jie2 dian3 wan2 cheng2 de jian3 dan1 ji1 xian4 xiang1 bi3 ， LM wan2 cheng2 mo2 xing2 ye3 da2 dao4 le fei1 ping2 fan2 de BLEU zeng1 yi4 。
+333,现在，让我们来看看我们对图形解析器前缀的预测准确性。,xian4 zai4 ， rang4 wo3 men lai2 kan4 kan4 wo3 men dui4 tu2 xing2 jie3 xi1 qi4 qian2 zhui4 de yu4 ce4 zhun3 que4 xing4 。
+334,我们测试y轴上验证数据中生成和go图形之间的图形元组的匹配F1分数，以百分比表示x轴上的每个前缀长度。,wo3 men ce4 shi4 y zhou2 shang4 yan4 zheng4 shu4 ju4 zhong1 sheng1 cheng2 he2 go tu2 xing2 zhi1 jian1 de tu2 xing2 yuan2 zu3 de pi3 pei4 F1 fen1 shu4 ， yi3 bai3 fen1 bi3 biao3 shi4 x zhou2 shang4 de mei3 ge4 qian2 zhui4 chang2 du4 。
+335,这些曲线中的每一条都代表不同的模型，唯一的区别在于训练数据。,zhe4 xie1 qu1 xian4 zhong1 de mei3 yi1 tiao2 dou1 dai4 biao3 bu4 tong2 de mo2 xing2 ， wei2 yi1 de qu1 bie2 zai4 yu2 xun4 lian4 shu4 ju4 。
+336,最下面的曲线是离线解析器，我们混合不同长度的前缀数据，以将模型转换为在线解析器。,zui4 xia4 mian4 de qu1 xian4 shi4 li2 xian4 jie3 xi1 qi4 ， wo3 men hun4 he2 bu4 tong2 chang2 du4 de qian2 zhui4 shu4 ju4 ， yi3 jiang1 mo2 xing2 zhuan3 huan4 wei4 zai4 xian4 jie3 xi1 qi4 。
+337,例如，图例前缀80%+表示使用前缀长度大于整个话语长度的80%的前缀数据来训练模型。,li4 ru2 ， tu2 li4 qian2 zhui4 80% + biao3 shi4 shi3 yong4 qian2 zhui4 chang2 du4 da4 yu2 zheng3 ge4 hua4 yu3 chang2 du4 de 80% de qian2 zhui4 shu4 ju4 lai2 xun4 lian4 mo2 xing2 。
+338,左上角是所需的区域。,zuo3 shang4 jiao3 shi4 suo3 xu1 de qu1 yu4 。
+339,正如我们所看到的，黑色曲线中的离线解析器在前缀数据上表现不佳。,zheng4 ru2 wo3 men suo3 kan4 dao4 de ， hei1 se4 qu1 xian4 zhong1 de li2 xian4 jie3 xi1 qi4 zai4 qian2 zhui4 shu4 ju4 shang4 biao3 xian4 bu4 jia1 。
+340,当我们在训练中混合更多的前缀，曲线向上和向左提升，在所有前缀长度上表现得更好。,dang1 wo3 men zai4 xun4 lian4 zhong1 hun4 he2 geng4 duo1 de qian2 zhui4 ， qu1 xian4 xiang4 shang4 he2 xiang4 zuo3 ti2 sheng1 ， zai4 suo3 you3 qian2 zhui4 chang2 du4 shang4 biao3 xian4 de2 geng4 hao3 。
+341,然而，在右上角的点中，完整的话语解析表现不受影响。,ran2 er2 ， zai4 you4 shang4 jiao3 de dian3 zhong1 ， wan2 zheng3 de hua4 yu3 jie3 xi1 biao3 xian4 bu4 shou4 ying3 xiang3 。
+342,基于这些强有力的结果，我们可以减少多少延迟？,ji1 yu2 zhe4 xie1 qiang2 you3 li4 de jie2 guo3 ， wo3 men ke3 yi3 jian3 shao3 duo1 shao3 yan2 chi2 ？
+343,我们通过来源令牌的数量来衡量时间，并模拟不同的函数执行时间。,wo3 men tong1 guo4 lai2 yuan2 ling4 pai2 de shu4 liang4 lai2 heng2 liang2 shi2 jian1 ， bing4 mo2 ni3 bu4 tong2 de han2 shu4 zhi2 xing2 shi2 jian1 。
+344,这些曲线显示了FLR指标和执行成本之间的权衡，通过不正确的超额函数成本的数量来衡量。,zhe4 xie1 qu1 xian4 xian3 shi4 le FLR zhi3 biao1 he2 zhi2 xing2 cheng2 ben3 zhi1 jian1 de quan2 heng2 ， tong1 guo4 bu4 zheng4 que4 de chao1 e2 han2 shu4 cheng2 ben3 de shu4 liang4 lai2 heng2 liang2 。
+345,这是通过改变子图选择阈值来实现的。,zhe4 shi4 tong1 guo4 gai3 bian4 zi tu2 xuan3 ze2 yu4 zhi2 lai2 shi2 xian4 de 。
+346,较高的阈值选择较少的错误函数，但获得较小的FLR，而较低的阈值更积极地选择和执行程序。,jiao4 gao1 de yu4 zhi2 xuan3 ze2 jiao4 shao3 de cuo4 wu4 han2 shu4 ， dan4 huo4 de2 jiao4 xiao3 de FLR ， er2 jiao4 di1 de yu4 zhi2 geng4 ji1 ji2 di4 xuan3 ze2 he2 zhi2 xing2 cheng2 xu4 。
+347,我们比较了我们提出的两种方法和一个基线，这个基线除了直接应用离线解析器用于在线使用外，什么都不做。,wo3 men bi3 jiao4 le wo3 men ti2 chu1 de liang3 zhong3 fang1 fa3 he2 yi2 ge4 ji1 xian4 ， zhe4 ge ji1 xian4 chu2 le zhi2 jie1 ying4 yong4 li2 xian4 jie3 xi1 qi4 yong4 yu2 zai4 xian4 shi3 yong4 wai4 ， shen2 me dou1 bu4 zuo4 。
+348,左上区域具有最佳FLR和成本权衡。,zuo3 shang4 qu1 yu4 ju4 you3 zui4 jia1 FLR he2 cheng2 ben3 quan2 heng2 。
+349,我们看到我们的两种方法都以很大的幅度击败了基线，并且它们在TreeDST上的表现更加相似。,wo3 men kan4 dao4 wo3 men de liang3 zhong3 fang1 fa3 dou1 yi3 hen3 da4 de fu2 du4 ji1 bai4 le ji1 xian4 ， bing4 qie3 ta1 men zai4 TreeDST shang4 de biao3 xian4 geng4 jia1 xiang1 si4 。
+350,虽然单个函数的执行速度更快，但往往有更多的运行执行和更低的延迟减少空间。,sui1 ran2 dan1 ge4 han2 shu4 de zhi2 xing2 su4 du4 geng4 kuai4 ， dan4 wang3 wang3 you3 geng4 duo1 de yun4 xing2 zhi2 xing2 he2 geng4 di1 de yan2 chi2 jian3 shao3 kong1 jian1 。
+351,当单个函数的执行速度较慢时，FLR的改进空间较大。,dang1 dan1 ge4 han2 shu4 de zhi2 xing2 su4 du4 jiao4 man4 shi2 ， FLR de gai3 jin4 kong1 jian1 jiao4 da4 。
+352,我们的两种方法在不同的成本区域实现了更好的表现。,wo3 men de liang3 zhong3 fang1 fa3 zai4 bu4 tong2 de cheng2 ben3 qu1 yu4 shi2 xian4 le geng4 hao3 de biao3 xian4 。
+353,总体而言，我们实现了30%到63%的相对延迟减少，具体取决于执行时间和允许的成本。,zong3 ti3 er2 yan2 ， wo3 men shi2 xian4 le 30% dao4 63% de xiang1 dui4 yan2 chi2 jian3 shao3 ， ju4 ti3 qu3 jue2 yu2 zhi2 xing2 shi2 jian1 he2 yun3 xu3 de cheng2 ben3 。
+354,最后，当允许的成本是三次运行执行时，我们对每种类型函数节点的令牌中平均延迟减少进行了细分。,zui4 hou4 ， dang1 yun3 xu3 de cheng2 ben3 shi4 san1 ci4 yun4 xing2 zhi2 xing2 shi2 ， wo3 men dui4 mei3 zhong3 lei4 xing2 han2 shu4 jie2 dian3 de ling4 pai2 zhong1 ping2 jun1 yan2 chi2 jian3 shao3 jin4 xing2 le xi4 fen1 。
+355,正如我们所看到的，各方面都有收获。,zheng4 ru2 wo3 men suo3 kan4 dao4 de ， ge4 fang1 mian4 dou1 you3 shou1 huo4 。
+356,还有一些函数，在红色条较长的情况下，我们获得了令人印象深刻的延迟减少，例如查找管理员和收件人。,hai2 you3 yi1 xie1 han2 shu4 ， zai4 hong2 se4 tiao2 jiao4 zhang3 de qing2 kuang4 xia4 ， wo3 men huo4 de2 le ling4 ren2 yin4 xiang4 shen1 ke4 de yan2 chi2 jian3 shao3 ， li4 ru2 cha2 zhao3 guan3 li3 yuan2 he2 shou1 jian4 ren2 。
+357,这些都是较低级别的函数，与其他函数没有太多依赖关系。,zhe4 xie1 dou1 shi4 jiao4 di1 ji2 bie2 de han2 shu4 ， yu3 qi2 ta1 han2 shu4 mei2 you3 tai4 duo1 yi1 lai4 guan1 xi4 。
+358,总之，我们提出了在线语义解析作为新的任务，以探索严格的延迟减少指标。,zong3 zhi1 ， wo3 men ti2 chu1 le zai4 xian4 yu3 yi4 jie3 xi1 zuo4 wei2 xin1 de ren4 wu4 ， yi3 tan4 suo3 yan2 ge2 de yan2 chi2 jian3 shao3 zhi3 biao1 。
+359,通过强大的基于图形的语义解析器，我们可以通过具有LM补全和完整解析器的管道方法，或者直接通过基于前缀的学习解析器，来实现相对较好的延迟减少。,tong1 guo4 qiang2 da4 de ji1 yu2 tu2 xing2 de yu3 yi4 jie3 xi1 qi4 ， wo3 men ke3 yi3 tong1 guo4 ju4 you3 LM bu3 quan2 he2 wan2 zheng3 jie3 xi1 qi4 de guan3 dao4 fang1 fa3 ， huo4 zhe3 zhi2 jie1 tong1 guo4 ji1 yu2 qian2 zhui4 de xue2 xi2 jie3 xi1 qi4 ， lai2 shi2 xian4 xiang1 dui4 jiao4 hao3 de yan2 chi2 jian3 shao3 。
+360,而且，我们的方法可以是一个通用框架，并且可以应用于不同域中的其他可执行语义表示。,er2 qie3 ， wo3 men de fang1 fa3 ke3 yi3 shi4 yi2 ge4 tong1 yong4 kuang1 jia4 ， bing4 qie3 ke3 yi3 ying4 yong4 yu2 bu4 tong2 yu4 zhong1 de qi2 ta1 ke3 zhi2 xing2 yu3 yi4 biao3 shi4 。
+361,未来的工作可以探索更智能的预测和执行集成方法。,wei4 lai2 de gong1 zuo4 ke3 yi3 tan4 suo3 geng4 zhi4 neng2 de yu4 ce4 he2 zhi2 xing2 ji2 cheng2 fang1 fa3 。
+362,谢谢聆听！,xie4 xie4 ling2 ting1 ！
+363,大家好！,da4 jia1 hao3 ！
+364,我将讨论我们在为问题回答任务生成检索增强型反事实方面的工作。,wo3 jiang1 tao3 lun4 wo3 men zai4 wei4 wen4 ti2 hui2 da2 ren4 wu4 sheng1 cheng2 jian3 suo3 zeng1 qiang2 xing2 fan3 shi4 shi2 fang1 mian4 de gong1 zuo4 。
+365,这是我在Google Research实习期间完成的工作，在那里我得到了Matthew Lamm和Ian Tenney的指导。,zhe4 shi4 wo3 zai4 Google   Research shi2 xi2 qi1 jian1 wan2 cheng2 de gong1 zuo4 ， zai4 na4 li3 wo3 de2 dao4 le Matthew   Lamm he2 Ian   Tenney de zhi3 dao3 。
+366,为了激发这项任务的动机，让我从定义一个反事实开始。,wei4 le ji1 fa1 zhe4 xiang4 ren4 wu4 de dong4 ji1 ， rang4 wo3 cong2 ding4 yi4 yi2 ge4 fan3 shi4 shi2 kai1 shi3 。
+367,在这项工作中，我们将反事实定义为输入 文本的扰动，其在某种有意义的受控方式上与原始文本不同。,zai4 zhe4 xiang4 gong1 zuo4 zhong1 ， wo3 men jiang1 fan3 shi4 shi2 ding4 yi4 wei4 shu1 ru4   wen2 ben3 de rao3 dong4 ， qi2 zai4 mou3 zhong3 you3 yi4 yi4 de shou4 kong4 fang1 shi4 shang4 yu3 yuan2 shi3 wen2 ben3 bu4 tong2 。
+368,并允许我们对结果或任务标签的变化进行推理。,bing4 yun3 xu3 wo3 men dui4 jie2 guo3 huo4 ren4 wu4 biao1 qian1 de bian4 hua4 jin4 xing2 tui1 li3 。
+369,例如，将单词“引人入胜”改为“令人着迷”，或将“意料之中”改为“单调无聊”，就会改变这篇电影评论的情绪。,li4 ru2 ， jiang1 dan1 ci2 “ yin3 ren2 ru4 sheng4 ” gai3 wei2 “ ling4 ren2 zhao2 mi2 ” ， huo4 jiang1 “ yi4 liao4 zhi1 zhong1 ” gai3 wei2 “ dan1 diao4 wu2 liao2 ” ， jiu4 hui4 gai3 bian4 zhe4 pian1 dian4 ying3 ping2 lun4 de qing2 xu4 。
+370,同样，在下面的示例中，在问题中添加限定词“women's”，就会改变问题的回答。,tong2 yang4 ， zai4 xia4 mian4 de shi4 li4 zhong1 ， zai4 wen4 ti2 zhong1 tian1 jia1 xian4 ding4 ci2 “ women ' s ” ， jiu4 hui4 gai3 bian4 wen4 ti2 de hui2 da2 。
+371,与在任务上训练的自然语言处理模型相比，人类通常对这种扰动具有很强的适应性。,yu3 zai4 ren4 wu4 shang4 xun4 lian4 de zi4 ran2 yu3 yan2 chu3 li3 mo2 xing2 xiang1 bi3 ， ren2 lei4 tong1 chang2 dui4 zhe4 zhong3 rao3 dong4 ju4 you3 hen3 qiang2 de shi4 ying4 xing4 。
+372,为什么会这样？,wei4 shen2 me hui4 zhe4 yang4 ？
+373,数据集可以通过系统性偏见进行采样，从而导致一个简单的决策边界被反事实所违反。,shu4 ju4 ji2 ke3 yi3 tong1 guo4 xi4 tong3 xing4 pian1 jian4 jin4 xing2 cai3 yang4 ， cong2 er2 dao3 zhi4 yi2 ge4 jian3 dan1 de jue2 ce4 bian1 jie4 bei4 fan3 shi4 shi2 suo3 wei2 fan3 。
+374,正如这个2D分类问题中所示。,zheng4 ru2 zhe4 ge 2D fen1 lei4 wen4 ti2 zhong1 suo3 shi4 。
+375,我的工作发现，在训练数据中添加反事实示例可以使模型对这种扰动具有鲁棒性。,wo3 de gong1 zuo4 fa1 xian4 ， zai4 xun4 lian4 shu4 ju4 zhong1 tian1 jia1 fan3 shi4 shi2 shi4 li4 ke3 yi3 shi3 mo2 xing2 dui4 zhe4 zhong3 rao3 dong4 ju4 you3 lu3 bang4 xing4 。
+376,那么，如果反事实是有价值的，我们如何才能产生它们呢？,na4 me ， ru2 guo3 fan3 shi4 shi2 shi4 you3 jia4 zhi2 de ， wo3 men ru2 he2 cai2 neng2 chan3 sheng1 ta1 men ne ？
+377,这个任务对于自然语言处理来说尤其困难，因为这里有三个来自三个不同自然语言处理任务的例子。,zhe4 ge ren4 wu4 dui4 yu2 zi4 ran2 yu3 yan2 chu3 li3 lai2 shuo1 you2 qi2 kun4 nan2 ， yin1 wei4 zhe4 li3 you3 san1 ge4 lai2 zi4 san1 ge4 bu4 tong2 zi4 ran2 yu3 yan2 chu3 li3 ren4 wu4 de li4 zi 。
+378,正如大家所看到的，违反结果之间的决策边界的例子需要通过扰乱此处下划线的文本的某些属性来精心制作。,zheng4 ru2 da4 jia1 suo3 kan4 dao4 de ， wei2 fan3 jie2 guo3 zhi1 jian1 de jue2 ce4 bian1 jie4 de li4 zi xu1 yao4 tong1 guo4 rao3 luan4 ci3 chu4 xia4 hua4 xian4 de wen2 ben3 de mou3 xie1 shu3 xing4 lai2 jing1 xin1 zhi4 zuo4 。
+379,这可以通过人类注释来完成，但这样做不仅昂贵，而且还带有偏见。,zhe4 ke3 yi3 tong1 guo4 ren2 lei4 zhu4 shi4 lai2 wan2 cheng2 ， dan4 zhe4 yang4 zuo4 bu4 jin3 ang2 gui4 ， er2 qie3 hai2 dai4 you3 pian1 jian4 。
+380,之前的一些工作侧重于使用句法树或语义角色标签。,zhi1 qian2 de yi1 xie1 gong1 zuo4 ce4 zhong4 yu2 shi3 yong4 ju4 fa3 shu4 huo4 yu3 yi4 jue2 se4 biao1 qian1 。
+381,但是，由这些技术生成的扰动集受到语义框架的限制。,dan4 shi4 ， you2 zhe4 xie1 ji4 shu4 sheng1 cheng2 de rao3 dong4 ji2 shou4 dao4 yu3 yi4 kuang1 jia4 de xian4 zhi4 。
+382,最近的工作使用掩码语言模型来填充文本的掩码部分以更改标签。,zui4 jin4 de gong1 zuo4 shi3 yong4 yan3 ma3 yu3 yan2 mo2 xing2 lai2 tian2 chong1 wen2 ben3 de yan3 ma3 bu4 fen4 yi3 geng1 gai3 biao1 qian1 。
+383,但是，找出文本的哪些部分会造成扰动是一项具有挑战性的工作。,dan4 shi4 ， zhao3 chu1 wen2 ben3 de na3 xie1 bu4 fen4 hui4 zao4 cheng2 rao3 dong4 shi4 yi1 xiang4 ju4 you3 tiao3 zhan4 xing4 de gong1 zuo4 。
+384,具体而言，在为问题回答生成反事实产生方面存在更多的挑战。,ju4 ti3 er2 yan2 ， zai4 wei4 wen4 ti2 hui2 da2 sheng1 cheng2 fan3 shi4 shi2 chan3 sheng1 fang1 mian4 cun2 zai4 geng4 duo1 de tiao3 zhan4 。
+385,这项任务需要背景知识。,zhe4 xiang4 ren4 wu4 xu1 yao4 bei4 jing3 zhi1 shi2 。
+386,例如，为了扰乱原来的问题，《夺宝奇兵之末日神庙》是一部前传吗？,li4 ru2 ， wei4 le rao3 luan4 yuan2 lai2 de wen4 ti2 ， 《 duo2 bao3 qi2 bing1 zhi1 mo4 ri4 shen2 miao4 》 shi4 yi1 bu4 qian2 chuan2 ma ？
+387,我们需要了解《夺宝奇兵》系列的其他电影，才能回答这样的问题：《夺宝奇兵之法柜奇兵》是一部前传吗？,wo3 men xu1 yao4 liao3 jie3 《 duo2 bao3 qi2 bing1 》 xi4 lie4 de qi2 ta1 dian4 ying3 ， cai2 neng2 hui2 da2 zhe4 yang4 de wen4 ti2 ： 《 duo2 bao3 qi2 bing1 zhi1 fa3 gui4 qi2 bing1 》 shi4 yi1 bu4 qian2 chuan2 ma ？
+388,此外，随机扰动可能导致无法用现有证据回答或具有错误前提的问题。,ci3 wai4 ， sui2 ji1 rao3 dong4 ke3 neng2 dao3 zhi4 wu2 fa3 yong4 xian4 you3 zheng4 ju4 hui2 da2 huo4 ju4 you3 cuo4 wu4 qian2 ti2 de wen4 ti2 。
+389,而且，一些问题扰动可能导致与原始输入的显著语义偏差。,er2 qie3 ， yi1 xie1 wen4 ti2 rao3 dong4 ke3 neng2 dao3 zhi4 yu3 yuan2 shi3 shu1 ru4 de xian3 zhu4 yu3 yi4 pian1 cha1 。
+390,例如，这个问题是印第安纳·琼斯是否在《末日神庙》中奴役儿童？,li4 ru2 ， zhe4 ge wen4 ti2 shi4 yin4 di4 an1 na4 · qiong2 si1 shi4 fou3 zai4 《 mo4 ri4 shen2 miao4 》 zhong1 nu2 yi4 er2 tong2 ？
+391,我们提出一种非常简单但有效的技术，称为检索生成过滤器或RGF，以解决问题的反事实扰动，并旨在解决上述所有其他挑战。,wo3 men ti2 chu1 yi1 zhong3 fei1 chang2 jian3 dan1 dan4 you3 xiao4 de ji4 shu4 ， cheng1 wei2 jian3 suo3 sheng1 cheng2 guo4 lv4 qi4 huo4 RGF ， yi3 jie3 jue2 wen4 ti2 de fan3 shi4 shi2 rao3 dong4 ， bing4 zhi3 zai4 jie3 jue2 shang4 shu4 suo3 you3 qi2 ta1 tiao3 zhan4 。
+392,RGF背后的核心直觉是，产生扰动所需的必要背景信息可能存在于问题回答模型造成的未遂事件中。,RGF bei4 hou4 de he2 xin1 zhi2 jue2 shi4 ， chan3 sheng1 rao3 dong4 suo3 xu1 de bi4 yao4 bei4 jing3 xin4 xi1 ke3 neng2 cun2 zai4 yu2 wen4 ti2 hui2 da2 mo2 xing2 zao4 cheng2 de wei4 sui4 shi4 jian4 zhong1 。
+393,例如，最先进的模型REALM为“谁是里士满足球俱乐部的队长”这个问题提供以下前k个回答？,li4 ru2 ， zui4 xian1 jin4 de mo2 xing2 REALM wei4 “ shui2 shi4 li3 shi4 man3 zu2 qiu2 ju4 le4 bu4 de dui4 zhang3 ” zhe4 ge wen4 ti2 ti2 gong1 yi3 xia4 qian2 k ge4 hui2 da2 ？
+394,虽然它确实提取了原始参考段落并回答“Trent Cotchin”作为首选。,sui1 ran2 ta1 que4 shi2 ti2 qu3 le yuan2 shi3 can1 kao3 duan4 luo4 bing4 hui2 da2 “ Trent   Cotchin ” zuo4 wei2 shou3 xuan3 。
+395,它还检索了其他段落和回答，可用于指导问题扰动。,ta1 hai2 jian3 suo3 le qi2 ta1 duan4 luo4 he2 hui2 da2 ， ke3 yong4 yu2 zhi3 dao3 wen4 ti2 rao3 dong4 。
+396,例如，它还提取了另外两个回答，分别对应于同一俱乐部预备队和女队的队长，这可能会带来有趣的编辑。,li4 ru2 ， ta1 hai2 ti2 qu3 le ling4 wai4 liang3 ge4 hui2 da2 ， fen1 bie2 dui4 ying4 yu2 tong2 yi1 ju4 le4 bu4 yu4 bei4 dui4 he2 nv3 dui4 de dui4 zhang3 ， zhe4 ke3 neng2 hui4 dai4 lai2 you3 qu4 de bian1 ji2 。
+397,总而言之，RGF首先检索前k个最相关的回答和上下文中与参考回答不匹配的上下文。,zong3 er2 yan2 zhi1 ， RGF shou3 xian1 jian3 suo3 qian2 k ge4 zui4 xiang1 guan1 de hui2 da2 he2 shang4 xia4 wen2 zhong1 yu3 can1 kao3 hui2 da2 bu4 pi3 pei4 de shang4 xia4 wen2 。
+398,在这一步骤之后，问题生成模型以这些备选回答为条件，生成一个与它们相对应的问题。,zai4 zhe4 yi1 bu4 zhou4 zhi1 hou4 ， wen4 ti2 sheng1 cheng2 mo2 xing2 yi3 zhe4 xie1 bei4 xuan3 hui2 da2 wei4 tiao2 jian4 ， sheng1 cheng2 yi2 ge4 yu3 ta1 men xiang1 dui4 ying1 de wen4 ti2 。
+399,最后，我们可以基于最小化或基于我们有兴趣引入的语义扰动的类型来过滤生成的问题。,zui4 hou4 ， wo3 men ke3 yi3 ji1 yu2 zui4 xiao3 hua4 huo4 ji1 yu2 wo3 men you3 xing4 qu4 yin3 ru4 de yu3 yi4 rao3 dong4 de lei4 xing2 lai2 guo4 lv4 sheng1 cheng2 de wen4 ti2 。
+400,更详细地检查检索的每个步骤，我们使用检索然后读取模型，如REALM，将原始问题作为输入，并使用像维基百科这样的大型语料库。,geng4 xiang2 xi4 di4 jian3 cha2 jian3 suo3 de mei3 ge4 bu4 zhou4 ， wo3 men shi3 yong4 jian3 suo3 ran2 hou4 du2 qu3 mo2 xing2 ， ru2 REALM ， jiang1 yuan2 shi3 wen4 ti2 zuo4 wei2 shu1 ru4 ， bing4 shi3 yong4 xiang4 wei2 ji1 bai3 ke1 zhe4 yang4 de da4 xing2 yu3 liao4 ku4 。
+401,它由两个模块组成。,ta1 you2 liang3 ge4 mo2 kuai4 zu3 cheng2 。
+402,检索器模块对密集的段落索引执行相似性搜索，以检索与问题最相关的前k个段落。,jian3 suo3 qi4 mo2 kuai4 dui4 mi4 ji2 de duan4 luo4 suo3 yin3 zhi2 xing2 xiang1 si4 xing4 sou1 suo3 ， yi3 jian3 suo3 yu3 wen4 ti2 zui4 xiang1 guan1 de qian2 k ge4 duan4 luo4 。
+403,然后，阅读器模块从每个段落中提取一个跨度作为潜在的回答。,ran2 hou4 ， yue4 du2 qi4 mo2 kuai4 cong2 mei3 ge4 duan4 luo4 zhong1 ti2 qu3 yi2 ge4 kua4 du4 zuo4 wei2 qian2 zai4 de hui2 da2 。
+404,在大多数情况下，REALM会检索黄金段落和回答。,zai4 da4 duo1 shu4 qing2 kuang4 xia4 ， REALM hui4 jian3 suo3 huang2 jin1 duan4 luo4 he2 hui2 da2 。
+405,然而，在这项工作中，我们更感兴趣的是它进一步检索的回答案和上下文。,ran2 er2 ， zai4 zhe4 xiang4 gong1 zuo4 zhong1 ， wo3 men geng4 gan3 xing4 qu4 de shi4 ta1 jin4 yi2 bu4 jian3 suo3 de hui2 da2 an4 he2 shang4 xia4 wen2 。
+406,在下一步问题生成中，我们使用这些备选回答和上下文来重新生成与这些备选回答相对应的新问题。,zai4 xia4 yi1 bu4 wen4 ti2 sheng1 cheng2 zhong1 ， wo3 men shi3 yong4 zhe4 xie1 bei4 xuan3 hui2 da2 he2 shang4 xia4 wen2 lai2 chong2 xin1 sheng1 cheng2 yu3 zhe4 xie1 bei4 xuan3 hui2 da2 xiang1 dui4 ying1 de xin1 wen4 ti2 。
+407,问题生成模型是一个预先训练好的文本到文本的转换器，它在NQ数据上进行了微调，以针对已在上下文中标记的回答生成一个问题。,wen4 ti2 sheng1 cheng2 mo2 xing2 shi4 yi2 ge4 yu4 xian1 xun4 lian4 hao3 de wen2 ben3 dao4 wen2 ben3 de zhuan3 huan4 qi4 ， ta1 zai4 NQ shu4 ju4 shang4 jin4 xing2 le wei1 diao4 ， yi3 zhen1 dui4 yi3 zai4 shang4 xia4 wen2 zhong1 biao1 ji4 de hui2 da2 sheng1 cheng2 yi2 ge4 wen4 ti2 。
+408,在推理过程中，我们提供问题生成模型、备选回答以及我们在前一步中检索到的上下文。,zai4 tui1 li3 guo4 cheng2 zhong1 ， wo3 men ti2 gong1 wen4 ti2 sheng1 cheng2 mo2 xing2 、 bei4 xuan3 hui2 da2 yi3 ji2 wo3 men zai4 qian2 yi1 bu4 zhong1 jian3 suo3 dao4 de shang4 xia4 wen2 。
+409,例如，对于“谁是里士满足球俱乐部的队长？”这个询问，REALM检索由Jess Kennedy担任队长的俱乐部女队的段落，而问题生成模型生成询问“谁是里士满足球俱乐部有史以来第一支女子足球队的队长？”,li4 ru2 ， dui4 yu2 “ shui2 shi4 li3 shi4 man3 zu2 qiu2 ju4 le4 bu4 de dui4 zhang3 ？ ” zhe4 ge xun2 wen4 ， REALM jian3 suo3 you2 Jess   Kennedy dan1 ren4 dui4 zhang3 de ju4 le4 bu4 nv3 dui4 de duan4 luo4 ， er2 wen4 ti2 sheng1 cheng2 mo2 xing2 sheng1 cheng2 xun2 wen4 “ shui2 shi4 li3 shi4 man3 zu2 qiu2 ju4 le4 bu4 you3 shi3 yi3 lai2 di4 yi1 zhi1 nv3 zi3 zu2 qiu2 dui4 de dui4 zhang3 ？ ”
+410,它有一个特定的语义扰动。,ta1 you3 yi2 ge4 te4 ding4 de yu3 yi4 rao3 dong4 。
+411,通过类似的方式，我们也会得到一些这样的询问，比如“谁是里士满VFL预备队的队长？”,tong1 guo4 lei4 si4 de fang1 shi4 ， wo3 men ye3 hui4 de2 dao4 yi1 xie1 zhe4 yang4 de xun2 wen4 ， bi3 ru2 “ shui2 shi4 li3 shi4 man3 VFL yu4 bei4 dui4 de dui4 zhang3 ？ ”
+412,或者“格雷厄姆在去年的总决赛中打败了谁？”,huo4 zhe3 “ ge2 lei2 e4 mu3 zai4 qu4 nian2 de zong3 jue2 sai4 zhong1 da3 bai4 le shui2 ？ ”
+413,最后，我们根据一些期望的特征过滤掉生成的询问的一个子集。,zui4 hou4 ， wo3 men gen1 ju4 yi1 xie1 qi1 wang4 de te4 zheng1 guo4 lv4 diao4 sheng1 cheng2 de xun2 wen4 de yi2 ge4 zi ji2 。
+414,如前所述，我们希望确保新的问题仍然在语义上接近原始问题。,ru2 qian2 suo3 shu4 ， wo3 men xi1 wang4 que4 bao3 xin1 de wen4 ti2 reng2 ran2 zai4 yu3 yi4 shang4 jie1 jin4 yuan2 shi3 wen4 ti2 。
+415,对于不需要额外监督的过滤技术，我们只需保留与原始问题有较小令牌标签编辑距离的新问题。,dui4 yu2 bu4 xu1 yao4 e2 wai4 jian1 du1 de guo4 lv4 ji4 shu4 ， wo3 men zhi3 xu1 bao3 liu2 yu3 yuan2 shi3 wen4 ti2 you3 jiao4 xiao3 ling4 pai2 biao1 qian1 bian1 ji2 ju4 li2 de xin1 wen4 ti2 。
+416,例如，我们删除了“格雷厄姆在去年的总决赛中打败了谁？”的问题 。,li4 ru2 ， wo3 men shan1 chu2 le “ ge2 lei2 e4 mu3 zai4 qu4 nian2 de zong3 jue2 sai4 zhong1 da3 bai4 le shui2 ？ ” de wen4 ti2   。
+417,因为它与原始问题有一个较长的编辑距离。,yin1 wei4 ta1 yu3 yuan2 shi3 wen4 ti2 you3 yi2 ge4 jiao4 zhang3 de bian1 ji2 ju4 li2 。
+418,在我们的实验中，我们证明了这个简单的启发式可以用来增强训练数据并将其排入队列。,zai4 wo3 men de shi2 yan4 zhong1 ， wo3 men zheng4 ming2 le zhe4 ge jian3 dan1 de qi3 fa1 shi4 ke3 yi3 yong4 lai2 zeng1 qiang2 xun4 lian4 shu4 ju4 bing4 jiang1 qi2 pai2 ru4 dui4 lie4 。
+419,我们还试验了一种基于语义扰动类型的过滤策略。,wo3 men hai2 shi4 yan4 le yi1 zhong3 ji1 yu2 yu3 yi4 rao3 dong4 lei4 xing2 de guo4 lv4 ce4 lve4 。
+420,为此，我们使用了一个名为QED的通用询问分解框架。,wei4 ci3 ， wo3 men shi3 yong4 le yi2 ge4 ming2 wei4 QED de tong1 yong4 xun2 wen4 fen1 jie3 kuang1 jia4 。
+421,QED确定问题的两个部分，一个是谓词，一个是引用。,QED que4 ding4 wen4 ti2 de liang3 ge4 bu4 fen4 ， yi2 ge4 shi4 wei4 ci2 ， yi2 ge4 shi4 yin3 yong4 。
+422,引用是问题中与上下文中的实体相对应的名词短语。,yin3 yong4 shi4 wen4 ti2 zhong1 yu3 shang4 xia4 wen2 zhong1 de shi2 ti3 xiang1 dui4 ying1 de ming2 ci2 duan3 yu3 。
+423,谓词基本上是问题的剩余部分。,wei4 ci2 ji1 ben3 shang4 shi4 wen4 ti2 de sheng4 yu2 bu4 fen4 。
+424,例如，我们能够将“谁是里士满足球俱乐部有史以来第一支女子足球队的队长”的询问分解为两个参考：里士满足球俱乐部女子足球队和谁担任队长X的谓词。,li4 ru2 ， wo3 men neng2 gou4 jiang1 “ shui2 shi4 li3 shi4 man3 zu2 qiu2 ju4 le4 bu4 you3 shi3 yi3 lai2 di4 yi1 zhi1 nv3 zi3 zu2 qiu2 dui4 de dui4 zhang3 ” de xun2 wen4 fen1 jie3 wei4 liang3 ge4 can1 kao3 ： li3 shi4 man3 zu2 qiu2 ju4 le4 bu4 nv3 zi3 zu2 qiu2 dui4 he2 shui2 dan1 ren4 dui4 zhang3 X de wei4 ci2 。
+425,在NQ的引用谓词注释上训练的模型为我们提供了这个问题的分解。,zai4 NQ de yin3 yong4 wei4 ci2 zhu4 shi4 shang4 xun4 lian4 de mo2 xing2 wei4 wo3 men ti2 gong1 le zhe4 ge wen4 ti2 de fen1 jie3 。
+426,根据QED分解原始问题和生成的问题，使我们能够对生成的反事实进行分类评估。,gen1 ju4 QED fen1 jie3 yuan2 shi3 wen4 ti2 he2 sheng1 cheng2 de wen4 ti2 ， shi3 wo3 men neng2 gou4 dui4 sheng1 cheng2 de fan3 shi4 shi2 jin4 xing2 fen1 lei4 ping2 gu1 。
+427,具体而言，我们得到两组问题。,ju4 ti3 er2 yan2 ， wo3 men de2 dao4 liang3 zu3 wen4 ti2 。
+428,在保留谓词的同时进行引用更改的问题，以及进行谓词更改并可选地添加引用的问题。,zai4 bao3 liu2 wei4 ci2 de tong2 shi2 jin4 xing2 yin3 yong4 geng1 gai3 de wen4 ti2 ， yi3 ji2 jin4 xing2 wei4 ci2 geng1 gai3 bing4 ke3 xuan3 di4 tian1 jia1 yin3 yong4 de wen4 ti2 。
+429,例如，“谁是里士满VFL预备队的队长？”是进行引用更改。,li4 ru2 ， “ shui2 shi4 li3 shi4 man3 VFL yu4 bei4 dui4 de dui4 zhang3 ？ ” shi4 jin4 xing2 yin3 yong4 geng1 gai3 。
+430,而“谁在俱乐部穿9号球衣”是进行谓词更改。,er2 “ shui2 zai4 ju4 le4 bu4 chuan1 9 hao4 qiu2 yi1 ” shi4 jin4 xing2 wei4 ci2 geng1 gai3 。
+431,我们现在评估当增强到训练数据时RGF扰动的有效性。,wo3 men xian4 zai4 ping2 gu1 dang1 zeng1 qiang2 dao4 xun4 lian4 shu4 ju4 shi2 RGF rao3 dong4 de you3 xiao4 xing4 。
+432,因此，为了有效地评估反事实增强的有效性，我们特别对两个强大的数据增强基线进行实验。,yin1 ci3 ， wei4 le you3 xiao4 di4 ping2 gu1 fan3 shi4 shi2 zeng1 qiang2 de you3 xiao4 xing4 ， wo3 men te4 bie2 dui4 liang3 ge4 qiang2 da4 de shu4 ju4 zeng1 qiang2 ji1 xian4 jin4 xing2 shi2 yan4 。
+433,第一个基线称为随机回答和问题生成，添加了与原始问题没有关系的数据。,di4 yi2 ge4 ji1 xian4 cheng1 wei2 sui2 ji1 hui2 da2 he2 wen4 ti2 sheng1 cheng2 ， tian1 jia1 le yu3 yuan2 shi3 wen4 ti2 mei2 you3 guan1 xi4 de shu4 ju4 。
+434,也就是说，段落和回答都是从维基百科中随机抽取的。,ye3 jiu4 shi4 shuo1 ， duan4 luo4 he2 hui2 da2 dou1 shi4 cong2 wei2 ji1 bai3 ke1 zhong1 sui2 ji1 chou1 qu3 de 。
+435,这个基线基本上增加了更多看起来像NQ的数据。,zhe4 ge ji1 xian4 ji1 ben3 shang4 zeng1 jia1 le geng4 duo1 kan4 qi3 lai2 xiang4 NQ de shu4 ju4 。
+436,通过第二个基线黄金回答和问题生成，我们特别更新了我们方法的检索部分。,tong1 guo4 di4 er4 ge4 ji1 xian4 huang2 jin1 hui2 da2 he2 wen4 ti2 sheng1 cheng2 ， wo3 men te4 bie2 geng1 xin1 le wo3 men fang1 fa3 de jian3 suo3 bu4 fen4 。
+437,在这里，备选回答是从包含黄金回答的相同段落中选择的。,zai4 zhe4 li3 ， bei4 xuan3 hui2 da2 shi4 cong2 bao1 han2 huang2 jin1 hui2 da2 de xiang1 tong2 duan4 luo4 zhong1 xuan3 ze2 de 。
+438,在模型能够访问问题和上下文的情况下，基线和RGF增强在阅读理解方面的表现如何？,zai4 mo2 xing2 neng2 gou4 fang3 wen4 wen4 ti2 he2 shang4 xia4 wen2 de qing2 kuang4 xia4 ， ji1 xian4 he2 RGF zeng1 qiang2 zai4 yue4 du2 li3 jie3 fang1 mian4 de biao3 xian4 ru2 he2 ？
+439,我们对域数据集中的六个数据集进行了实验，并在这里展示了结果，其中数据是训练数据，在增强中增加了一倍。,wo3 men dui4 yu4 shu4 ju4 ji2 zhong1 de liu4 ge4 shu4 ju4 ji2 jin4 xing2 le shi2 yan4 ， bing4 zai4 zhe4 li3 zhan3 shi4 le jie2 guo3 ， qi2 zhong1 shu4 ju4 shi4 xun4 lian4 shu4 ju4 ， zai4 zeng1 qiang2 zhong1 zeng1 jia1 le yi2 bei4 。
+440,我们发现两个数据增强基线都无法改善我们的域泛化。,wo3 men fa1 xian4 liang3 ge4 shu4 ju4 zeng1 qiang2 ji1 xian4 dou1 wu2 fa3 gai3 shan4 wo3 men de yu4 fan4 hua4 。
+441,事实上，在原始数据上训练的六个模型的集合似乎是最具竞争力的基线。,shi4 shi2 shang4 ， zai4 yuan2 shi3 shu4 ju4 shang4 xun4 lian4 de liu4 ge4 mo2 xing2 de ji2 he2 si4 hu1 shi4 zui4 ju4 jing4 zheng1 li4 de ji1 xian4 。
+442,与基线相比，我们发现RGF反事实能够提高域外表现，同时保持域内表现。,yu3 ji1 xian4 xiang1 bi3 ， wo3 men fa1 xian4 RGF fan3 shi4 shi2 neng2 gou4 ti2 gao1 yu4 wai4 biao3 xian4 ， tong2 shi2 bao3 chi2 yu4 nei4 biao3 xian4 。
+443,这表明通过反事实增强填补模型的推理空白，比从训练分布中添加更多的数据更有效。,zhe4 biao3 ming2 tong1 guo4 fan3 shi4 shi2 zeng1 qiang2 tian2 bu3 mo2 xing2 de tui1 li3 kong4 bai2 ， bi3 cong2 xun4 lian4 fen1 bu4 zhong1 tian1 jia1 geng4 duo1 de shu4 ju4 geng4 you3 xiao4 。
+444,此外，我们发现，使用检索对备选结果或回答进行抽样，对于有效的CDA非常重要。,ci3 wai4 ， wo3 men fa1 xian4 ， shi3 yong4 jian3 suo3 dui4 bei4 xuan3 jie2 guo3 huo4 hui2 da2 jin4 xing2 chou1 yang4 ， dui4 yu2 you3 xiao4 de CDA fei1 chang2 zhong4 yao4 。
+445,我们还尝试了开放域 问答设置，其中模型只看到问题，然后我们再次对域数据集中的四个数据集进行评估。,wo3 men hai2 chang2 shi4 le kai1 fang4 yu4   wen4 da2 she4 zhi4 ， qi2 zhong1 mo2 xing2 zhi3 kan4 dao4 wen4 ti2 ， ran2 hou4 wo3 men zai4 ci4 dui4 yu4 shu4 ju4 ji2 zhong1 de si4 ge4 shu4 ju4 ji2 jin4 xing2 ping2 gu1 。
+446,我们发现基线模型对域外泛化并不那么有效。,wo3 men fa1 xian4 ji1 xian4 mo2 xing2 dui4 yu4 wai4 fan4 hua4 bing4 bu4 na4 me you3 xiao4 。
+447,然而，使用RGF的数据增强显示出更显著的改进。,ran2 er2 ， shi3 yong4 RGF de shu4 ju4 zeng1 qiang2 xian3 shi4 chu1 geng4 xian3 zhu4 de gai3 jin4 。
+448,我们甚至在域NQ数据集中进行了改进。,wo3 men shen4 zhi4 zai4 yu4 NQ shu4 ju4 ji2 zhong1 jin4 xing2 le gai3 jin4 。
+449,我们假设反事实数据增强有助于模型学习更好的询问编码，用于非常相似的询问。,wo3 men jia3 she4 fan3 shi4 shi2 shu4 ju4 zeng1 qiang2 you3 zhu4 yu2 mo2 xing2 xue2 xi2 geng4 hao3 de xun2 wen4 bian1 ma3 ， yong4 yu2 fei1 chang2 xiang1 si4 de xun2 wen4 。
+450,最后，我们还评估了模型在原始问题的局部邻域中提高一致性的能力。,zui4 hou4 ， wo3 men hai2 ping2 gu1 le mo2 xing2 zai4 yuan2 shi3 wen4 ti2 de ju2 bu4 lin2 yu4 zhong1 ti2 gao1 yi2 zhi4 xing4 de neng2 li4 。
+451,一致性衡量的是模型正确回答问题的比例，其中原始问题和反事实询问都得到了正确回答。,yi2 zhi4 xing4 heng2 liang2 de shi4 mo2 xing2 zheng4 que4 hui2 da2 wen4 ti2 de bi3 li4 ， qi2 zhong1 yuan2 shi3 wen4 ti2 he2 fan3 shi4 shi2 xun2 wen4 dou1 de2 dao4 le zheng4 que4 hui2 da2 。
+452,这显然有助于我们衡量模型对原始输入邻域中的小扰动的鲁棒性。,zhe4 xian3 ran2 you3 zhu4 yu2 wo3 men heng2 liang2 mo2 xing2 dui4 yuan2 shi3 shu1 ru4 lin2 yu4 zhong1 de xiao3 rao3 dong4 de lu3 bang4 xing4 。
+453,我们对五个数据集进行了实验，这些数据集包含语义上彼此接近的问题对。,wo3 men dui4 wu3 ge4 shu4 ju4 ji2 jin4 xing2 le shi2 yan4 ， zhe4 xie1 shu4 ju4 ji2 bao1 han2 yu3 yi4 shang4 bi3 ci3 jie1 jin4 de wen4 ti2 dui4 。
+454,除了已经可用的三个数据集AQA、AmbigQA和QUOREF-对比集之外，我们还根据RGF反事实与原始NQ问题配对，评估它们是否经历了谓词变化或引用变化。,chu2 le yi3 jing1 ke3 yong4 de san1 ge4 shu4 ju4 ji2 AQA 、 AmbigQA he2 QUOREF - dui4 bi3 ji2 zhi1 wai4 ， wo3 men hai2 gen1 ju4 RGF fan3 shi4 shi2 yu3 yuan2 shi3 NQ wen4 ti2 pei4 dui4 ， ping2 gu1 ta1 men shi4 fou3 jing1 li4 le wei4 ci2 bian4 hua4 huo4 yin3 yong4 bian4 hua4 。
+455,这些子集在内部进行了注释，以消除噪声，并作为资源提供。,zhe4 xie1 zi ji2 zai4 nei4 bu4 jin4 xing2 le zhu4 shi4 ， yi3 xiao1 chu2 zao4 sheng1 ， bing4 zuo4 wei2 zi1 yuan2 ti2 gong1 。
+456,所有基线都无法显著提高与整体模型的一致性，只能小幅提高一致性。,suo3 you3 ji1 xian4 dou1 wu2 fa3 xian3 zhu4 ti2 gao1 yu3 zheng3 ti3 mo2 xing2 de yi2 zhi4 xing4 ， zhi3 neng2 xiao3 fu2 ti2 gao1 yi2 zhi4 xing4 。
+457,然而，RGF反事实增强在先前的数据集和我们为引用和谓词扰动策划的两个子集上的一致性方面都取得了令人印象深刻的提高。,ran2 er2 ， RGF fan3 shi4 shi2 zeng1 qiang2 zai4 xian1 qian2 de shu4 ju4 ji2 he2 wo3 men wei4 yin3 yong4 he2 wei4 ci2 rao3 dong4 ce4 hua4 de liang3 ge4 zi ji2 shang4 de yi2 zhi4 xing4 fang1 mian4 dou1 qu3 de2 le ling4 ren2 yin4 xiang4 shen1 ke4 de ti2 gao1 。
+458,请注意，增强RGF数据不会因扰动类型而产生偏差，只有评估集才会产生偏差。,qing3 zhu4 yi4 ， zeng1 qiang2 RGF shu4 ju4 bu2 hui4 yin1 rao3 dong4 lei4 xing2 er2 chan3 sheng1 pian1 cha1 ， zhi3 you3 ping2 gu1 ji2 cai2 hui4 chan3 sheng1 pian1 cha1 。
+459,事实上，对生成的各种反事实的定性检查表明，生成的问题包含几种不同的扰动。,shi4 shi2 shang4 ， dui4 sheng1 cheng2 de ge4 zhong3 fan3 shi4 shi2 de ding4 xing4 jian3 cha2 biao3 ming2 ， sheng1 cheng2 de wen4 ti2 bao1 han2 ji3 zhong3 bu4 tong2 de rao3 dong4 。
+460,例如，这个关于明尼苏达州沃尔纳特格罗夫人口的原始问题在不同维度上受到扰动，如城镇、州、国家，以及不同的谓词，如位置、贫困、学校数量。,li4 ru2 ， zhe4 ge guan1 yu2 ming2 ni2 su1 da2 zhou1 wo4 er3 na4 te4 ge2 luo2 fu1 ren2 kou3 de yuan2 shi3 wen4 ti2 zai4 bu4 tong2 wei2 du4 shang4 shou4 dao4 rao3 dong4 ， ru2 cheng2 zhen4 、 zhou1 、 guo2 jia1 ， yi3 ji2 bu4 tong2 de wei4 ci2 ， ru2 wei4 zhi4 、 pin2 kun4 、 xue2 xiao4 shu4 liang4 。
+461,扰动的音频是上下文特定的。,rao3 dong4 de yin1 pin2 shi4 shang4 xia4 wen2 te4 ding4 de 。
+462,例如，这另一个问题与温布尔登网球公开赛单打锦标赛有关，扰动取决于比赛类型、锦标赛类型或比赛结果。,li4 ru2 ， zhe4 ling4 yi2 ge4 wen4 ti2 yu3 wen1 bu4 er3 deng1 wang3 qiu2 gong1 kai1 sai4 dan1 da3 jin3 biao1 sai4 you3 guan1 ， rao3 dong4 qu3 jue2 yu2 bi3 sai4 lei4 xing2 、 jin3 biao1 sai4 lei4 xing2 huo4 bi3 sai4 jie2 guo3 。
+463,最后的总结：我们解决了反事实数据增强和信息扰动寻求询问的任务，并通过逆转生成方法来解决其独特的挑战，通过使用模型的未遂事件来过度生成，并根据扰动类型或最小化进行过滤。,zui4 hou4 de zong3 jie2 ： wo3 men jie3 jue2 le fan3 shi4 shi2 shu4 ju4 zeng1 qiang2 he2 xin4 xi1 rao3 dong4 xun2 qiu2 xun2 wen4 de ren4 wu4 ， bing4 tong1 guo4 ni4 zhuan3 sheng1 cheng2 fang1 fa3 lai2 jie3 jue2 qi2 du2 te4 de tiao3 zhan4 ， tong1 guo4 shi3 yong4 mo2 xing2 de wei4 sui4 shi4 jian4 lai2 guo4 du4 sheng1 cheng2 ， bing4 gen1 ju4 rao3 dong4 lei4 xing2 huo4 zui4 xiao3 hua4 jin4 xing2 guo4 lv4 。
+464,我们发现这种技术不需要额外的监督，并且这些示例被标记用于增强。,wo3 men fa1 xian4 zhe4 zhong3 ji4 shu4 bu4 xu1 yao4 e2 wai4 de jian1 du1 ， bing4 qie3 zhe4 xie1 shi4 li4 bei4 biao1 ji4 yong4 yu2 zeng1 qiang2 。
+465,增强改善了域外泛化和邻域一致性。,zeng1 qiang2 gai3 shan4 le yu4 wai4 fan4 hua4 he2 lin2 yu4 yi2 zhi4 xing4 。
+466,我们发现，RGF反事实在语义上是多样化的，不会在增强过程中引入偏差。,wo3 men fa1 xian4 ， RGF fan3 shi4 shi2 zai4 yu3 yi4 shang4 shi4 duo1 yang4 hua4 de ， bu2 hui4 zai4 zeng1 qiang2 guo4 cheng2 zhong1 yin3 ru4 pian1 cha1 。
+467,谢谢！,xie4 xie4 ！
