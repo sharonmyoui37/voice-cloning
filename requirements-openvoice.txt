@@ -1,0 +1,41 @@
+# OpenVoice / MeloTTS environment verified in this repo
+# Python: 3.10.x
+# Install torch/torchaudio separately first if you need a CUDA-specific wheel.
+
+jupyter
+notebook
+ipykernel
+
+numpy==2.2.6
+pandas==2.3.3
+pyarrow==23.0.1
+scipy==1.15.3
+soundfile==0.13.1
+librosa==0.11.0
+audioread==3.1.0
+
+torch==2.10.0
+torchaudio==2.10.0
+
+transformers==5.3.0
+huggingface_hub==1.7.2
+tokenizers==0.22.2
+safetensors==0.7.0
+
+cn2an==0.5.23
+inflect==7.5.0
+Unidecode==1.3.7
+jieba==0.42.1
+pypinyin==0.50.0
+eng_to_ipa==0.0.2
+langid==1.1.6
+
+cached_path==1.8.10
+tqdm==4.67.3
+
+# Upstream packages installed after the dependencies above:
+#   pip install git+https://github.com/myshell-ai/MeloTTS.git --no-deps
+#   pip install git+https://github.com/myshell-ai/OpenVoice.git --no-deps
+
+# Verified package present in the working env:
+#   MeloTTS==0.1.2

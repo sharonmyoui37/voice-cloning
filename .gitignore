@@ -1,21 +1,38 @@
-# Virtual environment
+# Python virtual environments
 .venv/
-
-# Large model checkpoints (binary .pth/.pt files) - too large for GitHub
-checkpoints/vits_chinese/*.pth
-checkpoints/vits_chinese/*.pt
+.venv310/
+venv/
+env/
 
 # Python cache
 __pycache__/
 *.py[cod]
 *.pyc
-.DS_Store
+*.pyo
 
-# Jupyter checkpoints
+# Jupyter
 .ipynb_checkpoints/
 
-# Compiled C extensions
+# OS / editor
+.DS_Store
+.idea/
+.vscode/
+
+# Build / compiled artifacts
 *.so
+
+# Local caches and downloaded model assets
+.cache/
+
+# Generated audio outputs and evaluation csv files
+audio_output/
+
+# Large local datasets
+*.parquet
+
+# Model checkpoints and local weights
+checkpoints/
+checkpoints_v2/
 
 # VITS repo (cloned externally, referenced in README)
 checkpoints/vits_chinese_repo/
